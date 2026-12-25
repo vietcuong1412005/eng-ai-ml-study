@@ -2,355 +2,350 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>ML Milk Research — Tự Học &amp; Đánh Giá Năng Lực Machine Learning</title>
   <style>
 /* === CSS VARIABLES & STYLES === */
 :root {
-  /* Bảng màu chủ đạo — dễ dàng thay đổi toàn bộ giao diện tại đây */
-  --bg-page: #f4f6f9;
-  --bg-surface: #ffffff;
-  --bg-subtle: #eef2f6;
-  --bg-hover: #e5ebf3;
+  color-scheme: light;
 
-  --text-primary: #14213d;
-  --text-secondary: #4a5568;
-  --text-muted: #718096;
-  --text-inverse: #ffffff;
+  /* Nền & bề mặt — trắng sữa ngả lạnh, dịu mắt khi đọc lâu */
+  --bg-page: #f1f5f5;
+  --bg-surface: #fcfefd;
+  --bg-subtle: #eaf0f1;
+  --bg-hover: #dfe8ea;
 
-  --accent-primary: #0f766e;       /* Xanh lục điện hóa (Teal Lab) */
-  --accent-primary-hover: #115e59;
-  --accent-primary-soft: #ccfbf1;
-  --accent-secondary: #1d4ed8;     /* Xanh dương học thuật */
-  --accent-secondary-soft: #dbeafe;
+  /* Chữ — mực navy thay cho đen tuyền */
+  --text-primary: #17263b;
+  --text-secondary: #43546a;
+  --text-muted: #5b6a7e;
+  --text-inverse: #fcfefd;
 
-  --color-success: #15803d;
-  --color-success-soft: #dcfce7;
-  --color-warning: #b45309;
-  --color-warning-soft: #fef3c7;
-  --color-danger: #b91c1c;
-  --color-danger-soft: #fee2e2;
-  --color-purple: #6d28d9;
-  --color-purple-soft: #ede9fe;
+  /* Điểm nhấn: ngọc (chính) & navy (phụ) */
+  --accent-primary: #0a7667;
+  --accent-primary-hover: #075f53;
+  --accent-primary-soft: #d8eeea;
+  --accent-secondary: #2b5594;
+  --accent-secondary-soft: #e0e9f6;
+  --on-accent: #ffffff;
 
-  --border-color: #d8e0ea;
-  --border-strong: #b8c4d4;
-  --shadow-sm: 0 1px 2px rgba(20, 33, 61, 0.06);
-  --shadow-md: 0 6px 18px rgba(20, 33, 61, 0.08);
+  /* Trạng thái */
+  --color-success: #1c7440;
+  --color-success-soft: #dff2e5;
+  --color-warning: #8c5207;
+  --color-warning-soft: #faedd2;
+  --color-danger: #b3303a;
+  --color-danger-soft: #fae5e5;
+  --color-purple: #6544a8;
+  --color-purple-soft: #ece6f8;
+
+  /* Thanh điều hướng navy */
+  --nav-bg: #14253c;
+  --nav-hover: #1d334f;
+  --nav-active: #274262;
+  --nav-border: #2b4361;
+  --nav-text: #c2cfde;
+  --nav-text-strong: #ffffff;
+  --nav-accent: #63d5c0;
+
+  /* Đường viền, bóng, bo góc */
+  --border-color: #d5dfe2;
+  --border-strong: #a9b8c0;
+  --shadow-sm: 0 1px 2px rgba(23, 38, 59, 0.05);
+  --shadow-md: 0 8px 24px rgba(23, 38, 59, 0.16);
+  --focus-ring: 0 0 0 3px var(--accent-primary-soft);
+  --radius-xs: 5px;
   --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-full: 999px;
+
+  /* Bố cục & kiểu chữ */
+  --sidebar-w: 288px;
+  --tabbar-h: 64px;
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
 }
 
 [data-theme="dark"] {
-  --bg-page: #0f172a;
-  --bg-surface: #1e293b;
-  --bg-subtle: #263349;
-  --bg-hover: #334155;
+  color-scheme: dark;
 
-  --text-primary: #f1f5f9;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
-  --text-inverse: #0f172a;
+  --bg-page: #111b28;
+  --bg-surface: #192536;
+  --bg-subtle: #223044;
+  --bg-hover: #2c3c53;
 
-  --accent-primary: #2dd4bf;
-  --accent-primary-hover: #14b8a6;
-  --accent-primary-soft: rgba(45, 212, 191, 0.16);
-  --accent-secondary: #60a5fa;
-  --accent-secondary-soft: rgba(96, 165, 250, 0.16);
+  --text-primary: #e6ecf2;
+  --text-secondary: #b9c5d3;
+  --text-muted: #94a3b6;
+  --text-inverse: #17263b;
 
-  --color-success: #4ade80;
-  --color-success-soft: rgba(74, 222, 128, 0.16);
-  --color-warning: #fbbf24;
-  --color-warning-soft: rgba(251, 191, 36, 0.16);
-  --color-danger: #f87171;
-  --color-danger-soft: rgba(248, 113, 113, 0.16);
-  --color-purple: #c4b5fd;
-  --color-purple-soft: rgba(196, 181, 253, 0.16);
+  --accent-primary: #56cdb7;
+  --accent-primary-hover: #7bdccb;
+  --accent-primary-soft: #1b433f;
+  --accent-secondary: #8db4ec;
+  --accent-secondary-soft: #24395a;
+  --on-accent: #07251f;
 
-  --border-color: #334155;
-  --border-strong: #475569;
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --color-success: #74cf93;
+  --color-success-soft: #1d3f30;
+  --color-warning: #ecba62;
+  --color-warning-soft: #433720;
+  --color-danger: #f3969b;
+  --color-danger-soft: #472a34;
+  --color-purple: #c0a9f0;
+  --color-purple-soft: #372f57;
+
+  --nav-bg: #0c1420;
+  --nav-hover: #162233;
+  --nav-active: #203149;
+  --nav-border: #213047;
+
+  --border-color: #2f3f55;
+  --border-strong: #4d607a;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
 }
 
-* {
+*, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 body {
   font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
   background: var(--bg-page);
   color: var(--text-primary);
-  line-height: 1.6;
   min-height: 100vh;
+  overflow-wrap: break-word;
 }
 
-.app-shell {
-  max-width: 1140px;
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button:disabled { cursor: default; }
+h1, h2, h3 { line-height: 1.3; text-wrap: balance; }
+
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Khung ứng dụng (mobile trước, sidebar từ 1024px) ---------- */
+.app-main {
+  padding: 20px 16px calc(var(--tabbar-h) + 32px + env(safe-area-inset-bottom));
+}
+
+.app-content {
+  max-width: 1080px;
   margin: 0 auto;
-  padding: 20px 20px 64px;
 }
 
-/* Header */
-.topbar {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
-  padding: 20px 24px;
-  box-shadow: var(--shadow-sm);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 18px;
+.sidebar {
+  background: var(--nav-bg);
+  color: var(--nav-text);
+  padding: 14px 16px;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
 }
 
 .brand-mark {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 800;
-  font-size: 16px;
-  letter-spacing: -0.5px;
+  width: 42px;
+  height: 42px;
   flex-shrink: 0;
+  border-radius: var(--radius-md);
+  background: var(--nav-active);
+  color: var(--nav-accent);
+  display: grid;
+  place-items: center;
+}
+
+.brand-mark svg {
+  width: 32px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 13;
+  stroke-linejoin: round;
 }
 
 .brand h1 {
-  font-size: 1.2rem;
+  font-size: 1.05rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.25;
+  color: var(--nav-text-strong);
 }
 
 .brand p {
-  font-size: 0.85rem;
-  color: var(--text-secondary);
-  margin-top: 2px;
+  font-size: 0.82rem;
+  line-height: 1.45;
 }
 
 .topbar-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
   gap: 8px;
+  margin-top: 14px;
 }
 
 .save-badge {
-  font-size: 0.78rem;
-  color: var(--color-success);
-  background: var(--color-success-soft);
-  padding: 5px 10px;
-  border-radius: 999px;
-  font-weight: 600;
-  display: inline-flex;
+  grid-column: 1 / -1;
+  display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
+  font-size: 0.82rem;
 }
 
 .save-dot {
   width: 7px;
   height: 7px;
-  border-radius: 50%;
-  background: var(--color-success);
+  border-radius: var(--radius-full);
+  background: var(--nav-accent);
 }
 
-/* Buttons */
+/* Điều hướng 4 tab */
+.tabs-nav {
+  position: fixed;
+  z-index: 50;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+  background: var(--nav-bg);
+  border-top: 1px solid var(--nav-border);
+}
+
+.tab-btn {
+  position: relative;
+  min-width: 0;
+  min-height: calc(var(--tabbar-h) - 12px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--nav-text);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.tab-btn:hover { background: var(--nav-hover); color: var(--nav-text-strong); }
+.tab-btn.active { background: var(--nav-active); color: var(--nav-text-strong); }
+.tab-btn.active .icon { color: var(--nav-accent); }
+.sidebar :focus-visible { outline-color: var(--nav-accent); }
+.tab-long { display: none; }
+
+.tab-pill {
+  position: absolute;
+  top: 3px;
+  left: calc(50% + 13px);
+  font-size: 0.68rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--nav-accent);
+}
+
+/* ---------- Nút ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 8px 14px;
-  font-size: 0.86rem;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 16px;
+  font-size: 0.92rem;
   font-weight: 600;
+  line-height: 1.3;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-color);
   background: var(--bg-surface);
   color: var(--text-primary);
-  cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
-  font-family: inherit;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
-.btn:hover {
-  background: var(--bg-subtle);
-  border-color: var(--border-strong);
-}
+.btn:hover:not(:disabled) { background: var(--bg-subtle); border-color: var(--border-strong); }
+.btn:disabled { opacity: 0.45; }
 
-.btn:active {
-  transform: translateY(1px);
-}
+.btn-primary { background: var(--accent-primary); border-color: var(--accent-primary); color: var(--on-accent); }
+.btn-primary:hover:not(:disabled) { background: var(--accent-primary-hover); border-color: var(--accent-primary-hover); }
 
-.btn-primary {
-  background: var(--accent-primary);
-  border-color: var(--accent-primary);
-  color: #ffffff;
-}
+.btn-danger { color: var(--color-danger); }
+.btn-danger:hover:not(:disabled) { background: var(--color-danger-soft); border-color: var(--color-danger); }
 
-[data-theme="dark"] .btn-primary {
-  color: #062825;
-}
+.btn-sm { min-height: 40px; padding: 6px 12px; font-size: 0.86rem; }
 
-.btn-primary:hover {
-  background: var(--accent-primary-hover);
-  border-color: var(--accent-primary-hover);
+.btn-nav {
+  min-height: 40px;
+  padding: 6px 8px;
+  font-size: 0.84rem;
+  background: transparent;
+  border-color: var(--nav-border);
+  color: var(--nav-text);
 }
+.btn-nav .icon { width: 17px; height: 17px; }
+.btn-nav:hover:not(:disabled) { background: var(--nav-hover); border-color: var(--nav-border); color: var(--nav-text-strong); }
 
-.btn-danger {
-  color: var(--color-danger);
-  border-color: transparent;
-  background: var(--color-danger-soft);
-}
-
-.btn-danger:hover {
-  filter: brightness(0.95);
-  border-color: var(--color-danger);
-}
-
-.btn-sm {
-  padding: 5px 10px;
-  font-size: 0.8rem;
-}
-
-/* Summary KPI Strip */
+/* ---------- Dải chỉ số tổng quan ---------- */
 .kpi-strip {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin-bottom: 18px;
-}
-
-.kpi-card {
-  background: var(--bg-surface);
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border-color);
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  padding: 14px 16px;
-  box-shadow: var(--shadow-sm);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 28px;
 }
 
-.kpi-label {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+.kpi-card { background: var(--bg-surface); padding: 12px 16px; }
+.kpi-label { font-size: 0.82rem; color: var(--text-muted); }
+.kpi-value { font-size: 1.3rem; font-weight: 700; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.kpi-sub { font-size: 0.82rem; line-height: 1.4; color: var(--text-secondary); }
+
+/* ---------- Tab, thẻ, tiêu đề ---------- */
+.tab-panel { display: none; }
+.tab-panel.active { display: block; animation: panelIn 0.24s ease-out; }
+
+@keyframes panelIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
 }
 
-.kpi-value {
-  font-size: 1.45rem;
-  font-weight: 800;
-  margin-top: 4px;
-  color: var(--text-primary);
-}
-
-.kpi-sub {
-  font-size: 0.8rem;
-  color: var(--text-secondary);
-  margin-top: 2px;
-}
-
-/* Navigation Tabs */
-.tabs-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  padding: 8px;
-  margin-bottom: 20px;
-  box-shadow: var(--shadow-sm);
-}
-
-.tab-btn {
-  flex: 1;
-  min-width: 170px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 11px 14px;
-  border: none;
-  border-radius: var(--radius-sm);
-  background: transparent;
-  color: var(--text-secondary);
-  font-weight: 600;
-  font-size: 0.9rem;
-  cursor: pointer;
-  transition: all 0.15s ease;
-  font-family: inherit;
-}
-
-.tab-btn:hover {
-  background: var(--bg-subtle);
-  color: var(--text-primary);
-}
-
-.tab-btn.active {
-  background: var(--accent-primary);
-  color: #ffffff;
-  box-shadow: 0 2px 8px rgba(15, 118, 110, 0.28);
-}
-
-[data-theme="dark"] .tab-btn.active {
-  color: #062825;
-}
-
-.tab-pill {
-  font-size: 0.74rem;
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: rgba(127, 127, 127, 0.18);
-  font-weight: 700;
-}
-
-.tab-btn.active .tab-pill {
-  background: rgba(255, 255, 255, 0.24);
-}
-
-[data-theme="dark"] .tab-btn.active .tab-pill {
-  background: rgba(6, 40, 37, 0.22);
-}
-
-.tab-panel {
-  display: none;
-}
-
-.tab-panel.active {
-  display: block;
-  animation: fadeIn 0.2s ease;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* Generic Cards & Section Headers */
 .card {
   background: var(--bg-surface);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
-  padding: 22px;
+  padding: 18px 16px;
   box-shadow: var(--shadow-sm);
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
 
 .section-head {
@@ -358,221 +353,144 @@ body {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: 12px 24px;
+  margin-bottom: 18px;
 }
 
-.section-head h2 {
-  font-size: 1.15rem;
-  font-weight: 700;
-}
+.section-head > div:first-child { flex: 1 1 280px; }
+.section-head h2 { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.01em; }
+.section-head p { max-width: 68ch; margin-top: 4px; font-size: 0.95rem; color: var(--text-secondary); }
+.card .section-head h2 { font-size: 1.12rem; letter-spacing: 0; }
+.card .section-head p { font-size: 0.9rem; }
 
-.section-head p {
-  font-size: 0.88rem;
-  color: var(--text-secondary);
-  margin-top: 3px;
-}
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn-row.end { justify-content: flex-end; }
 
-/* Progress Bars */
+/* ---------- Thanh tiến độ ---------- */
 .progress-track {
   width: 100%;
   height: 12px;
-  background: var(--bg-subtle);
-  border-radius: 999px;
+  background: var(--bg-hover);
+  border-radius: var(--radius-full);
   overflow: hidden;
 }
+.progress-track.slim { height: 6px; }
 
 .progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
-  border-radius: 999px;
-  transition: width 0.3s ease;
+  background: var(--accent-primary);
+  border-radius: var(--radius-full);
+  transition: width 0.45s ease-out;
 }
 
-.progress-track.slim {
-  height: 7px;
-}
-
-/* Tab 1: Roadmap */
-.roadmap-overview-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 8px;
-}
+/* ---------- Tab 1: Lộ trình ---------- */
+.overview { display: grid; gap: 16px; align-items: center; }
+.overview-label { font-size: 0.92rem; color: var(--text-secondary); }
 
 .roadmap-pct {
-  font-size: 1.6rem;
-  font-weight: 800;
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
   color: var(--accent-primary);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 10px;
+}
+
+/* Vòng quét CV: đường ngọc được "quét" dần theo % hoàn thành */
+.cv-figure { max-width: 320px; width: 100%; margin: 0 auto; }
+.cv-figure svg { display: block; width: 100%; height: auto; }
+.cv-axis { stroke: var(--border-strong); stroke-width: 1; }
+.cv-tick { fill: var(--text-muted); font-size: 11px; }
+.cv-base, .cv-trace { fill: none; stroke-width: 3; stroke-linejoin: round; }
+.cv-base { stroke: var(--border-color); }
+.cv-trace {
+  stroke: var(--accent-primary);
+  stroke-dasharray: 0 100;
+  transition: stroke-dasharray 0.6s ease-out;
 }
 
 .milestone-stepper {
+  grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-  margin-top: 16px;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
 }
 
 .stepper-node {
+  text-align: left;
   padding: 10px 12px;
-  border-radius: var(--radius-sm);
-  background: var(--bg-subtle);
   border: 1px solid var(--border-color);
-  font-size: 0.82rem;
-}
-
-.stepper-node.done {
-  border-color: var(--color-success);
-  background: var(--color-success-soft);
-}
-
-.stepper-node-title {
-  font-weight: 700;
+  border-radius: var(--radius-sm);
+  background: transparent;
   color: var(--text-primary);
-  margin-bottom: 4px;
+  transition: background 0.15s ease, border-color 0.15s ease;
 }
+.stepper-node:hover { background: var(--bg-subtle); border-color: var(--border-strong); }
+.stepper-node.done { background: var(--color-success-soft); border-color: var(--color-success); }
+.stepper-node-title { display: block; font-size: 0.88rem; font-weight: 600; line-height: 1.4; }
+.stepper-node-meta { display: block; font-size: 0.82rem; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
 
-.stepper-node-meta {
-  color: var(--text-secondary);
-  font-size: 0.78rem;
-}
-
-.milestones-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 16px;
-}
+.milestones-grid { display: grid; gap: 20px; }
 
 .milestone-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
-  overflow: hidden;
   box-shadow: var(--shadow-sm);
+  scroll-margin-top: 16px;
 }
 
 .milestone-header {
-  padding: 16px 20px;
-  background: var(--bg-subtle);
+  padding: 18px 16px 14px;
   border-bottom: 1px solid var(--border-color);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
+  display: grid;
+  gap: 14px;
 }
 
-.milestone-title-wrap {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
+.milestone-header h3 { font-size: 1.1rem; font-weight: 700; }
+.milestone-sub { max-width: 68ch; margin-top: 4px; font-size: 0.9rem; color: var(--text-secondary); }
+.milestone-progress-label { font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 6px; font-variant-numeric: tabular-nums; }
 
-.milestone-num {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--accent-primary);
-  color: #ffffff;
-  font-weight: 800;
-  font-size: 0.9rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-[data-theme="dark"] .milestone-num {
-  color: #062825;
-}
-
-.milestone-header h3 {
-  font-size: 1.02rem;
-  font-weight: 700;
-}
-
-.milestone-header .milestone-sub {
-  font-size: 0.83rem;
-  color: var(--text-secondary);
-}
-
-.milestone-progress-box {
-  min-width: 170px;
-  text-align: right;
-}
-
-.milestone-progress-label {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--text-secondary);
-  margin-bottom: 5px;
-}
-
-.checklist {
-  list-style: none;
-  padding: 8px 16px 14px;
-}
+.checklist { list-style: none; padding: 6px; }
+.checklist li + li { border-top: 1px solid var(--border-color); }
 
 .check-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 11px 8px;
-  border-bottom: 1px dashed var(--border-color);
-  cursor: pointer;
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 0 12px;
+  padding: 14px 10px;
   border-radius: var(--radius-sm);
+  cursor: pointer;
   transition: background 0.12s ease;
 }
-
-.check-item:last-child {
-  border-bottom: none;
-}
-
-.check-item:hover {
-  background: var(--bg-subtle);
-}
+.check-item:hover { background: var(--bg-subtle); }
 
 .check-item input[type="checkbox"] {
-  width: 18px;
-  height: 18px;
-  margin-top: 3px;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
   accent-color: var(--accent-primary);
   cursor: pointer;
-  flex-shrink: 0;
 }
 
-.check-body {
-  flex: 1;
-}
+.check-body { min-width: 0; }
+.check-title { font-size: 1rem; font-weight: 600; line-height: 1.5; }
+.check-detail { max-width: 72ch; margin-top: 3px; font-size: 0.92rem; color: var(--text-secondary); }
+.check-item.completed .check-title { color: var(--text-muted); text-decoration: line-through; text-decoration-color: var(--border-strong); }
+.check-item .tag { grid-column: 2; justify-self: start; align-self: start; margin-top: 8px; }
 
-.check-title {
-  font-size: 0.93rem;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.check-item.completed .check-title {
-  text-decoration: line-through;
-  color: var(--text-muted);
-}
-
-.check-detail {
-  font-size: 0.82rem;
-  color: var(--text-secondary);
-  margin-top: 3px;
-}
-
+/* Nhãn phân loại */
 .tag {
   display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.4;
   padding: 2px 8px;
-  border-radius: 999px;
-  letter-spacing: 0.02em;
-  vertical-align: middle;
+  border-radius: var(--radius-xs);
 }
-
+.tag-lg { font-size: 0.92rem; padding: 4px 10px; }
+.tag-plain { background: var(--bg-subtle); color: var(--text-secondary); }
 .tag-teal { background: var(--accent-primary-soft); color: var(--accent-primary); }
 .tag-blue { background: var(--accent-secondary-soft); color: var(--accent-secondary); }
 .tag-amber { background: var(--color-warning-soft); color: var(--color-warning); }
@@ -580,8 +498,8 @@ body {
 .tag-red { background: var(--color-danger-soft); color: var(--color-danger); }
 .tag-green { background: var(--color-success-soft); color: var(--color-success); }
 
-/* Tab 2: Quiz */
-.quiz-toolbar {
+/* ---------- Tab 2: Quiz ---------- */
+.quiz-toolbar, .error-filter-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -590,82 +508,54 @@ body {
   margin-bottom: 16px;
 }
 
-.filter-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
+.quiz-score { font-size: 0.9rem; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
 
 .pill-btn {
-  padding: 6px 12px;
-  border-radius: 999px;
+  min-height: 38px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
   border: 1px solid var(--border-color);
   background: var(--bg-surface);
   color: var(--text-secondary);
-  font-size: 0.8rem;
+  font-size: 0.86rem;
   font-weight: 600;
-  cursor: pointer;
-  font-family: inherit;
-  transition: all 0.15s ease;
+  line-height: 1.3;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
-
-.pill-btn:hover {
-  background: var(--bg-subtle);
-}
-
-.pill-btn.active {
-  background: var(--accent-secondary);
-  border-color: var(--accent-secondary);
-  color: #ffffff;
-}
+.pill-btn:hover { background: var(--bg-subtle); border-color: var(--border-strong); }
+.pill-btn.active { background: var(--accent-secondary); border-color: var(--accent-secondary); color: var(--on-accent); }
 
 .quiz-nav-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
-  gap: 6px;
-  margin-bottom: 18px;
+  grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+  gap: 8px;
+  margin-bottom: 20px;
 }
 
 .q-dot {
-  height: 34px;
-  border-radius: 8px;
+  height: 40px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border-color);
-  background: var(--bg-subtle);
+  background: var(--bg-surface);
   color: var(--text-secondary);
-  font-weight: 700;
-  font-size: 0.82rem;
-  cursor: pointer;
-  font-family: inherit;
-  transition: all 0.12s ease;
+  font-size: 0.88rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: background 0.12s ease, border-color 0.12s ease;
 }
+.q-dot:hover { border-color: var(--accent-secondary); }
+.q-dot.correct { background: var(--color-success-soft); border-color: var(--color-success); color: var(--color-success); }
+.q-dot.wrong { background: var(--color-danger-soft); border-color: var(--color-danger); color: var(--color-danger); }
+.q-dot.current { box-shadow: 0 0 0 2px var(--bg-page), 0 0 0 4px var(--accent-secondary); }
 
-.q-dot:hover {
-  border-color: var(--accent-primary);
-}
-
-.q-dot.current {
-  border: 2px solid var(--accent-secondary);
-  color: var(--accent-secondary);
-  background: var(--accent-secondary-soft);
-}
-
-.q-dot.correct {
-  background: var(--color-success-soft);
-  border-color: var(--color-success);
-  color: var(--color-success);
-}
-
-.q-dot.wrong {
-  background: var(--color-danger-soft);
-  border-color: var(--color-danger);
-  color: var(--color-danger);
-}
+#quizStage { scroll-margin-top: 16px; }
 
 .quiz-question-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
-  padding: 22px;
+  padding: 18px 16px;
   box-shadow: var(--shadow-sm);
 }
 
@@ -675,432 +565,292 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 12px;
-}
-
-.q-title-vi {
-  font-size: 1.06rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin-bottom: 4px;
-}
-
-.q-title-en {
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-  font-style: italic;
   margin-bottom: 16px;
 }
+.q-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.q-position { font-size: 0.84rem; color: var(--text-muted); }
 
-.options-list {
-  display: grid;
-  gap: 10px;
-}
+.q-title-vi { max-width: 68ch; font-size: 1.2rem; font-weight: 700; line-height: 1.45; }
+.q-title-en { max-width: 72ch; margin: 6px 0 20px; font-size: 0.96rem; color: var(--text-secondary); }
+
+.options-list { display: grid; gap: 10px; }
 
 .option-btn {
-  text-align: left;
   width: 100%;
-  padding: 13px 16px;
-  border-radius: var(--radius-md);
-  border: 1.5px solid var(--border-color);
-  background: var(--bg-surface);
-  color: var(--text-primary);
-  cursor: pointer;
-  font-family: inherit;
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  transition: all 0.15s ease;
+  gap: 14px;
+  text-align: left;
+  padding: 14px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  transition: background 0.15s ease, border-color 0.15s ease;
 }
-
-.option-btn:hover:not(:disabled) {
-  border-color: var(--accent-primary);
-  background: var(--bg-subtle);
-}
-
-.option-btn:disabled {
-  cursor: default;
-}
+.option-btn:hover:not(:disabled) { background: var(--bg-subtle); border-color: var(--accent-primary); }
+.option-btn > div { min-width: 0; }
 
 .option-letter {
-  width: 26px;
-  height: 26px;
-  border-radius: 6px;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-xs);
   background: var(--bg-subtle);
   color: var(--text-secondary);
-  font-weight: 800;
-  font-size: 0.82rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  margin-top: 1px;
+  font-size: 0.88rem;
+  font-weight: 700;
 }
 
-.option-text-vi {
-  font-weight: 600;
-  font-size: 0.93rem;
-}
-
-.option-text-en {
-  font-size: 0.82rem;
-  color: var(--text-secondary);
-  margin-top: 2px;
-}
-
-.option-btn.is-correct {
-  border-color: var(--color-success);
-  background: var(--color-success-soft);
-}
-
-.option-btn.is-correct .option-letter {
-  background: var(--color-success);
-  color: #ffffff;
-}
-
-.option-btn.is-wrong {
-  border-color: var(--color-danger);
-  background: var(--color-danger-soft);
-}
-
-.option-btn.is-wrong .option-letter {
-  background: var(--color-danger);
-  color: #ffffff;
-}
+.option-text-vi { font-size: 1rem; font-weight: 500; line-height: 1.5; }
+.option-text-en { margin-top: 2px; font-size: 0.9rem; line-height: 1.5; color: var(--text-secondary); }
+.option-btn.is-correct { border-color: var(--color-success); background: var(--color-success-soft); }
+.option-btn.is-correct .option-letter { background: var(--color-success); color: var(--on-accent); }
+.option-btn.is-wrong { border-color: var(--color-danger); background: var(--color-danger-soft); }
+.option-btn.is-wrong .option-letter { background: var(--color-danger); color: var(--on-accent); }
 
 .explanation-box {
-  margin-top: 16px;
-  padding: 15px 18px;
+  margin-top: 20px;
+  padding: 16px;
   border-radius: var(--radius-md);
-  border-left: 4px solid var(--accent-primary);
   background: var(--bg-subtle);
 }
+.explanation-head { font-weight: 700; margin-bottom: 6px; }
+.explanation-box.correct .explanation-head { color: var(--color-success); }
+.explanation-box.wrong .explanation-head { color: var(--color-danger); }
+.explanation-vi { max-width: 72ch; font-size: 1rem; line-height: 1.65; }
+.explanation-en { max-width: 76ch; margin-top: 10px; font-size: 0.92rem; color: var(--text-secondary); }
+.explanation-src { margin-top: 12px; font-size: 0.84rem; color: var(--text-muted); }
 
-.explanation-box.correct {
-  border-left-color: var(--color-success);
-}
-
-.explanation-box.wrong {
-  border-left-color: var(--color-danger);
-}
-
-.explanation-head {
-  font-weight: 800;
-  font-size: 0.92rem;
-  margin-bottom: 6px;
-}
-
-.explanation-vi {
-  font-size: 0.9rem;
-  color: var(--text-primary);
-}
-
-.explanation-en {
-  font-size: 0.83rem;
-  color: var(--text-secondary);
-  margin-top: 6px;
-  font-style: italic;
-}
-
-.explanation-src {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  margin-top: 8px;
-  font-family: var(--font-mono);
-}
-
-.quiz-footer-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 18px;
-  gap: 10px;
-}
+.quiz-footer-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 20px; }
 
 .quiz-summary {
   margin-top: 20px;
-  padding: 20px;
+  padding: 18px 16px;
+  border: 1px solid var(--accent-primary);
   border-radius: var(--radius-lg);
-  background: var(--bg-subtle);
-  border: 1.5px solid var(--accent-primary);
+  background: var(--bg-surface);
+  scroll-margin: 16px 0 calc(var(--tabbar-h) + 16px);
 }
-
-.summary-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 12px;
-  margin: 14px 0;
-}
+.summary-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.summary-head h3 { font-size: 1.12rem; }
+.summary-verdict { margin: 8px 0 18px; font-size: 0.95rem; color: var(--text-secondary); }
 
 .summary-topic-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 8px;
-  font-size: 0.86rem;
-}
-
-.summary-bar-wrap {
-  flex: 1;
-  max-width: 240px;
-}
-
-/* Tab 3: Rubric & Radar Chart */
-.rubric-layout {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 20px;
-  align-items: start;
-}
-
-.radar-card {
-  display: flex;
-  flex-direction: column;
+  grid-template-columns: 1fr auto;
   align-items: center;
-  text-align: center;
+  gap: 6px 16px;
+  margin-top: 14px;
+  font-size: 0.92rem;
+}
+.summary-topic-name { font-weight: 600; }
+.summary-topic-score { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.summary-bar-wrap { grid-column: 1 / -1; grid-row: 2; }
+
+/* ---------- Tab 3: Rubric & Radar ---------- */
+.rubric-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
+.rubric-layout .card { margin-bottom: 0; }
+
+.rubric-skill-item { padding: 20px 0; border-top: 1px solid var(--border-color); }
+.rubric-skill-item:first-child { padding-top: 0; border-top: 0; }
+.rubric-skill-item:last-child { padding-bottom: 0; }
+
+.skill-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 8px; }
+.skill-name { font-weight: 700; }
+.skill-en { font-size: 0.86rem; color: var(--text-muted); }
+.skill-score-badge {
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border-radius: var(--radius-xs);
+  background: var(--accent-primary);
+  color: var(--on-accent);
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
-.radar-svg {
-  width: 100%;
-  max-width: 390px;
-  height: auto;
-  overflow: visible;
-}
+.skill-slider { display: block; width: 100%; height: 32px; accent-color: var(--accent-primary); cursor: pointer; }
+.slider-ticks { display: grid; grid-template-columns: 1fr 1fr 1fr; font-size: 0.82rem; color: var(--text-muted); }
+.slider-ticks span:nth-child(2) { text-align: center; }
+.slider-ticks span:nth-child(3) { text-align: right; }
+.skill-desc { margin: 12px 0; font-size: 0.94rem; color: var(--text-secondary); }
+.skill-desc strong { color: var(--text-primary); }
+
+.radar-svg { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; }
+.radar-ring { fill: var(--bg-surface); stroke: var(--border-color); stroke-width: 1; }
+.radar-ring.alt { fill: var(--bg-subtle); }
+.radar-axis { stroke: var(--border-strong); stroke-width: 1; }
+.radar-target { fill: none; stroke: var(--accent-secondary); stroke-width: 1.8; stroke-dasharray: 5 4; }
+.radar-area { fill: var(--accent-primary); fill-opacity: 0.24; stroke: var(--accent-primary); stroke-width: 2.5; stroke-linejoin: round; }
+.radar-dot { fill: var(--accent-primary); stroke: var(--bg-surface); stroke-width: 2; }
+.radar-level { fill: var(--text-muted); font-size: 11px; }
+.radar-label { fill: var(--text-primary); font-size: 14px; font-weight: 600; }
+.radar-score { fill: var(--accent-primary); font-size: 14px; font-weight: 700; }
 
 .radar-legend {
   display: flex;
-  gap: 16px;
+  flex-wrap: wrap;
   justify-content: center;
-  font-size: 0.82rem;
+  gap: 6px 20px;
+  margin-top: 12px;
+  font-size: 0.88rem;
   color: var(--text-secondary);
-  margin-top: 8px;
 }
+.legend-swatch { display: inline-block; width: 20px; margin-right: 7px; vertical-align: 4px; border-top: 3px solid var(--accent-primary); }
+.legend-swatch.target { border-top: 2px dashed var(--accent-secondary); }
 
-.legend-swatch {
-  display: inline-block;
-  width: 12px;
-  height: 12px;
-  border-radius: 3px;
-  margin-right: 5px;
-  vertical-align: -2px;
-}
-
-.rubric-skill-item {
-  padding: 15px 16px;
-  border: 1px solid var(--border-color);
+.advice-box {
+  margin-top: 18px;
+  padding: 14px 16px;
   border-radius: var(--radius-md);
   background: var(--bg-subtle);
-  margin-bottom: 12px;
-}
-
-.skill-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 8px;
-}
-
-.skill-name {
-  font-weight: 700;
-  font-size: 0.95rem;
-}
-
-.skill-score-badge {
-  font-weight: 800;
-  font-size: 0.88rem;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: var(--accent-primary);
-  color: #ffffff;
-}
-
-[data-theme="dark"] .skill-score-badge {
-  color: #062825;
-}
-
-.skill-slider {
-  width: 100%;
-  accent-color: var(--accent-primary);
-  cursor: pointer;
-}
-
-.slider-ticks {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.74rem;
-  color: var(--text-muted);
-  margin-top: 2px;
-  padding: 0 2px;
-}
-
-.skill-desc {
-  margin-top: 8px;
-  font-size: 0.84rem;
+  font-size: 0.94rem;
   color: var(--text-secondary);
-  background: var(--bg-surface);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
-  padding: 8px 11px;
 }
+.advice-box strong { color: var(--text-primary); }
 
-.skill-note-input {
+/* ---------- Tab 4: Nhật ký lỗi ---------- */
+.error-form-grid { display: grid; gap: 14px; margin-bottom: 14px; }
+.form-field { min-width: 0; }
+.form-field label { display: block; margin-bottom: 6px; font-size: 0.9rem; font-weight: 600; }
+.form-field + .btn-row { margin-top: 14px; }
+
+.input, .select, .textarea, .skill-note-input {
   width: 100%;
-  margin-top: 8px;
-  padding: 7px 10px;
-  font-size: 0.83rem;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
-  background: var(--bg-surface);
-  color: var(--text-primary);
-  font-family: inherit;
-}
-
-/* Tab 4: Error Log */
-.error-form-grid {
-  display: grid;
-  grid-template-columns: 1fr 180px 180px;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.form-field label {
-  display: block;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--text-secondary);
-  margin-bottom: 5px;
-}
-
-.input, .select, .textarea {
-  width: 100%;
+  min-height: 44px;
   padding: 9px 12px;
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   background: var(--bg-surface);
   color: var(--text-primary);
-  font-family: inherit;
-  font-size: 0.9rem;
+  font-size: 1rem; /* ≥16px để iOS không tự phóng to khi nhập */
 }
-
-.textarea {
-  min-height: 82px;
-  resize: vertical;
-}
+.textarea { display: block; min-height: 110px; resize: vertical; }
+::placeholder { color: var(--text-muted); opacity: 1; }
 
 .input:focus, .select:focus, .textarea:focus, .skill-note-input:focus {
   outline: none;
   border-color: var(--accent-primary);
-  box-shadow: 0 0 0 3px var(--accent-primary-soft);
+  box-shadow: var(--focus-ring);
 }
 
-.error-filter-bar {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 14px;
-}
-
-.search-box {
-  max-width: 280px;
-  width: 100%;
-}
-
-.error-list {
-  display: grid;
-  gap: 12px;
-}
+.error-list { display: grid; gap: 14px; }
 
 .error-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-color);
-  border-left: 4px solid var(--accent-secondary);
-  border-radius: var(--radius-md);
-  padding: 15px 18px;
+  border-radius: var(--radius-lg);
+  padding: 16px;
   box-shadow: var(--shadow-sm);
 }
-
-.error-card[data-category="Code"] { border-left-color: var(--accent-secondary); }
-.error-card[data-category="Thống kê"] { border-left-color: var(--color-purple); }
-.error-card[data-category="Dữ liệu"] { border-left-color: var(--color-warning); }
-
-.error-card-head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 10px;
-  margin-bottom: 8px;
-}
-
-.error-card-title {
-  font-weight: 700;
-  font-size: 0.97rem;
-}
-
-.error-card-meta {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-.error-card-body {
-  font-size: 0.88rem;
-  color: var(--text-secondary);
-  white-space: pre-line;
-}
+.error-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+.error-card-head > div { min-width: 0; }
+.error-card-title { font-size: 1.04rem; font-weight: 700; line-height: 1.45; }
+.error-card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 8px; font-size: 0.84rem; color: var(--text-muted); }
+.error-card-body { max-width: 76ch; font-size: 0.96rem; line-height: 1.65; color: var(--text-secondary); white-space: pre-line; }
 
 .empty-state {
+  padding: 36px 16px;
   text-align: center;
-  padding: 32px 16px;
   color: var(--text-muted);
-  border: 1.5px dashed var(--border-color);
-  border-radius: var(--radius-md);
-  font-size: 0.9rem;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
 }
 
-/* Toast Notification */
+/* ---------- Thông báo ---------- */
 .toast {
   position: fixed;
-  right: 20px;
-  bottom: 20px;
+  z-index: 60;
+  left: 16px;
+  right: 16px;
+  bottom: calc(var(--tabbar-h) + 16px + env(safe-area-inset-bottom));
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
   background: var(--text-primary);
   color: var(--text-inverse);
-  padding: 11px 16px;
-  border-radius: var(--radius-md);
-  font-size: 0.86rem;
+  font-size: 0.92rem;
   font-weight: 600;
   box-shadow: var(--shadow-md);
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
   transform: translateY(10px);
-  transition: all 0.22s ease;
-  z-index: 999;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+.toast.show { opacity: 1; visibility: visible; transform: none; }
+
+/* ---------- Responsive ---------- */
+/* Trên màn hình nhỏ, dải tổng quan chỉ hiện ở tab Lộ trình để nội dung học lên ngay đầu trang */
+@media (max-width: 767px) {
+  body:not([data-tab="roadmap"]) .kpi-strip { display: none; }
+  body:not([data-tab="roadmap"]) .brand p { display: none; }
+  .quiz-footer-nav .btn { flex: 1; padding-inline: 10px; }
 }
 
-.toast.show {
-  opacity: 1;
-  transform: translateY(0);
+@media (min-width: 768px) {
+  .app-main { padding-inline: 28px; }
+  .sidebar { padding-inline: 28px; }
+  .kpi-strip { grid-template-columns: repeat(4, 1fr); }
+  .card, .quiz-question-card, .quiz-summary { padding: 24px; }
+  .overview { grid-template-columns: 1fr 280px; gap: 20px 36px; }
+  .milestone-stepper { grid-template-columns: repeat(4, 1fr); }
+  .milestone-header { grid-template-columns: 1fr 180px; gap: 28px; padding: 20px 24px 18px; }
+  .checklist { padding: 8px 14px; }
+  .check-item { grid-template-columns: 22px 1fr auto; }
+  .check-item .tag { grid-column: 3; margin: 2px 0 0 12px; }
+  .quiz-nav-grid { grid-template-columns: repeat(auto-fill, minmax(36px, 1fr)); gap: 7px; }
+  .summary-topic-row { grid-template-columns: 230px 1fr 90px; }
+  .summary-bar-wrap { grid-column: 2; grid-row: 1; }
+  .summary-topic-score { text-align: right; }
+  .error-form-grid { grid-template-columns: 1fr 1fr; }
+  .error-form-grid .form-field:first-child { grid-column: 1 / -1; }
+  .search-box { max-width: 300px; }
+  .error-card { padding: 20px 24px; }
+  .toast { left: auto; right: 24px; }
 }
 
-/* Responsive */
-@media (max-width: 880px) {
-  .kpi-strip { grid-template-columns: repeat(2, 1fr); }
-  .milestone-stepper { grid-template-columns: repeat(2, 1fr); }
-  .rubric-layout { grid-template-columns: 1fr; }
-  .error-form-grid { grid-template-columns: 1fr; }
+@media (min-width: 1024px) {
+  .app-shell { display: grid; grid-template-columns: var(--sidebar-w) minmax(0, 1fr); }
+  .app-main { padding: 32px 36px 72px; }
+
+  .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 24px 16px;
+  }
+  .brand { flex-wrap: wrap; padding: 0 8px; }
+  .brand > div:last-child { flex-basis: 100%; }
+  .brand p { margin-top: 6px; }
+
+  .tabs-nav { position: static; display: grid; grid-template-columns: 1fr; padding: 0; border: 0; }
+  .tab-btn { flex-direction: row; justify-content: flex-start; gap: 12px; min-height: 46px; padding: 8px 12px; font-size: 0.94rem; text-align: left; }
+  .tab-short { display: none; }
+  .tab-long { display: inline; }
+  .tab-pill { position: static; margin-left: auto; font-size: 0.82rem; }
+
+  .topbar-actions { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--nav-border); grid-template-columns: 1fr 1fr; }
+  .save-badge { padding: 0 8px 4px; }
+  #btnTheme { grid-column: 1 / -1; }
+
+  .quiz-summary { scroll-margin-bottom: 24px; }
+  .toast { bottom: 24px; }
 }
 
-@media (max-width: 560px) {
-  .kpi-strip { grid-template-columns: 1fr; }
-  .topbar { padding: 16px; }
-  .card { padding: 16px; }
+@media (min-width: 1180px) {
+  .rubric-layout { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); }
+  .radar-card { position: sticky; top: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
   </style>
 </head>
@@ -1108,26 +858,60 @@ body {
 <!-- === HTML LAYOUT === -->
 <div class="app-shell">
 
-  <!-- Topbar: Brand + Backup/Restore + Theme -->
-  <header class="topbar">
+  <!-- Sidebar (desktop) / Đầu trang + thanh tab dưới đáy (mobile) -->
+  <header class="sidebar">
     <div class="brand">
-      <div class="brand-mark">ML</div>
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 240 140"><path d="M14 84 C50 82 84 80 108 70 C128 61 134 22 150 22 C166 22 166 50 182 50 C200 50 214 36 226 22 C224 50 214 66 192 70 C160 76 136 78 122 88 C108 98 104 118 90 118 C74 118 72 100 54 96 C38 93 22 92 14 84 Z" /></svg>
+      </div>
       <div>
-        <h1>ML Milk Research — Study &amp; Self-Assessment Hub</h1>
-        <p>Tự học Machine Learning &amp; Tái lập bài báo Cảm biến Điện hóa Phát hiện Kháng sinh trong Sữa (ACS AMI 2023)</p>
+        <h1>ML Milk Research</h1>
+        <p>Tự học Machine Learning và tái lập bài báo cảm biến điện hóa phát hiện kháng sinh trong sữa (ACS AMI 2023)</p>
       </div>
     </div>
+
+    <nav class="tabs-nav" role="tablist" aria-label="Chức năng chính">
+      <button class="tab-btn active" id="tabbtn-roadmap" data-tab="roadmap" role="tab" aria-selected="true" aria-controls="tab-roadmap" type="button">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M12 6.5h8M12 12.5h8M12 18.5h8" /></svg>
+        <span class="tab-long">Lộ trình &amp; Checklist</span><span class="tab-short">Lộ trình</span>
+        <span class="tab-pill" id="pillRoadmap">0%</span>
+      </button>
+      <button class="tab-btn" id="tabbtn-quiz" data-tab="quiz" role="tab" aria-selected="false" aria-controls="tab-quiz" type="button">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.9-1.1 1.8M12 16.8v.1" /></svg>
+        <span class="tab-long">Quiz song ngữ</span><span class="tab-short">Quiz</span>
+        <span class="tab-pill" id="pillQuiz">0/20</span>
+      </button>
+      <button class="tab-btn" id="tabbtn-rubric" data-tab="rubric" role="tab" aria-selected="false" aria-controls="tab-rubric" type="button">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 9-9 9-9-9zM12 8l5 4-5 5-3-5z" /></svg>
+        <span class="tab-long">Tự đánh giá &amp; Radar</span><span class="tab-short">Đánh giá</span>
+        <span class="tab-pill" id="pillRubric">2.0</span>
+      </button>
+      <button class="tab-btn" id="tabbtn-errors" data-tab="errors" role="tab" aria-selected="false" aria-controls="tab-errors" type="button">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6zM6 3v18M10 8h5M10 12h5" /></svg>
+        <span class="tab-long">Nhật ký lỗi sai</span><span class="tab-short">Lỗi sai</span>
+        <span class="tab-pill" id="pillErrors">0</span>
+      </button>
+    </nav>
 
     <div class="topbar-actions">
       <span class="save-badge" id="saveStatus" title="Tiến độ tự động lưu vào localStorage">
         <span class="save-dot"></span> Đã lưu tự động
       </span>
-      <button class="btn" id="btnExport" type="button">Xuất dữ liệu (.json)</button>
-      <button class="btn" id="btnImport" type="button">Nhập dữ liệu (.json)</button>
-      <input type="file" id="importFileInput" accept=".json,application/json" style="display:none" />
-      <button class="btn" id="btnTheme" type="button" title="Chuyển chế độ Sáng / Tối">Giao diện Tối</button>
+      <button class="btn btn-nav" id="btnExport" type="button" title="Xuất dữ liệu tiến độ ra tệp .json">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M8 11l4 4 4-4M5 20h14" /></svg>Xuất .json
+      </button>
+      <button class="btn btn-nav" id="btnImport" type="button" title="Nhập dữ liệu tiến độ từ tệp .json">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 20h14" /></svg>Nhập .json
+      </button>
+      <input type="file" id="importFileInput" accept=".json,application/json" hidden />
+      <button class="btn btn-nav" id="btnTheme" type="button" title="Chuyển chế độ Sáng / Tối">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 3.5v17M12 7.5h4.5M12 12h8M12 16.5h4.5" /></svg><span id="themeLabel">Nền tối</span>
+      </button>
     </div>
   </header>
+
+  <main class="app-main">
+  <div class="app-content">
 
   <!-- KPI Summary Strip -->
   <section class="kpi-strip" aria-label="Tổng quan tiến độ">
@@ -1153,36 +937,32 @@ body {
     </div>
   </section>
 
-  <!-- Main 4-Tab Navigation -->
-  <nav class="tabs-nav" role="tablist" aria-label="Chức năng chính">
-    <button class="tab-btn active" data-tab="roadmap" role="tab" aria-selected="true" type="button">
-      1. Lộ trình &amp; Checklist <span class="tab-pill" id="pillRoadmap">0%</span>
-    </button>
-    <button class="tab-btn" data-tab="quiz" role="tab" aria-selected="false" type="button">
-      2. Trắc nghiệm (Quiz) <span class="tab-pill" id="pillQuiz">0/20</span>
-    </button>
-    <button class="tab-btn" data-tab="rubric" role="tab" aria-selected="false" type="button">
-      3. Tự đánh giá &amp; Radar <span class="tab-pill" id="pillRubric">2.0</span>
-    </button>
-    <button class="tab-btn" data-tab="errors" role="tab" aria-selected="false" type="button">
-      4. Nhật ký lỗi sai <span class="tab-pill" id="pillErrors">0</span>
-    </button>
-  </nav>
-
   <!-- TAB 1: ROADMAP & CHECKLIST -->
-  <section class="tab-panel active" id="tab-roadmap" role="tabpanel">
-    <div class="card">
-      <div class="roadmap-overview-top">
-        <div>
-          <h2 style="font-size:1.12rem;">Tiến độ tái lập bài báo kháng sinh trong sữa</h2>
-          <p style="font-size:0.86rem; color:var(--text-secondary);">
-            Hoàn thành từng mục nhỏ qua 4 mốc: Khám phá CV → Mô hình nền → Đối chứng CatBoost → Biểu đồ &amp; Báo cáo.
-          </p>
-        </div>
-        <div class="roadmap-pct" id="overallProgressPct">0%</div>
+  <section class="tab-panel active" id="tab-roadmap" role="tabpanel" aria-labelledby="tabbtn-roadmap">
+    <div class="section-head">
+      <div>
+        <h2>Tiến độ tái lập bài báo kháng sinh trong sữa</h2>
+        <p>Hoàn thành từng mục nhỏ qua 4 mốc: Khám phá CV → Mô hình nền → Đối chứng CatBoost → Biểu đồ &amp; Báo cáo.</p>
       </div>
-      <div class="progress-track">
-        <div class="progress-fill" id="overallProgressBar" style="width: 0%;"></div>
+    </div>
+
+    <div class="card overview">
+      <div>
+        <div class="overview-label">Đã hoàn thành</div>
+        <div class="roadmap-pct" id="overallProgressPct">0%</div>
+        <div class="progress-track">
+          <div class="progress-fill" id="overallProgressBar" style="width: 0%;"></div>
+        </div>
+      </div>
+      <!-- Vòng quét CV minh họa: đường màu ngọc dài dần theo % hoàn thành -->
+      <div class="cv-figure" aria-hidden="true">
+        <svg viewBox="0 0 240 150">
+          <line class="cv-axis" x1="8" y1="130" x2="232" y2="130" />
+          <path class="cv-base" d="M14 84 C50 82 84 80 108 70 C128 61 134 22 150 22 C166 22 166 50 182 50 C200 50 214 36 226 22 C224 50 214 66 192 70 C160 76 136 78 122 88 C108 98 104 118 90 118 C74 118 72 100 54 96 C38 93 22 92 14 84 Z" />
+          <path class="cv-trace" id="cvTrace" pathLength="100" d="M14 84 C50 82 84 80 108 70 C128 61 134 22 150 22 C166 22 166 50 182 50 C200 50 214 36 226 22 C224 50 214 66 192 70 C160 76 136 78 122 88 C108 98 104 118 90 118 C74 118 72 100 54 96 C38 93 22 92 14 84 Z" />
+          <text class="cv-tick" x="8" y="145">−0.8 V</text>
+          <text class="cv-tick" x="232" y="145" text-anchor="end">+1.8 V</text>
+        </svg>
       </div>
       <div class="milestone-stepper" id="milestoneStepper"></div>
     </div>
@@ -1191,14 +971,13 @@ body {
   </section>
 
   <!-- TAB 2: QUIZ (20 BILINGUAL QUESTIONS) -->
-  <section class="tab-panel" id="tab-quiz" role="tabpanel">
-    <div class="card">
+  <section class="tab-panel" id="tab-quiz" role="tabpanel" aria-labelledby="tabbtn-quiz">
       <div class="section-head">
         <div>
           <h2>Trắc nghiệm song ngữ Anh–Việt (20 câu)</h2>
           <p>Bám sát sách <em>Machine Learning cơ bản</em> (Vũ Hữu Tiệp) và bài báo cảm biến điện hóa CV phát hiện kháng sinh trong sữa.</p>
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <div class="btn-row">
           <button class="btn btn-sm" id="btnShowSummary" type="button">Xem tổng kết điểm</button>
           <button class="btn btn-sm btn-danger" id="btnResetQuiz" type="button">Làm lại Quiz</button>
         </div>
@@ -1206,7 +985,7 @@ body {
 
       <div class="quiz-toolbar">
         <div class="filter-pills" id="quizTopicFilters"></div>
-        <div style="font-size:0.84rem; color:var(--text-secondary); font-weight:600;" id="quizScoreInline">
+        <div class="quiz-score" id="quizScoreInline">
           Đúng: 0 / 0 đã làm
         </div>
       </div>
@@ -1214,11 +993,10 @@ body {
       <div class="quiz-nav-grid" id="quizNavGrid"></div>
       <div id="quizStage"></div>
       <div id="quizSummaryMount"></div>
-    </div>
   </section>
 
   <!-- TAB 3: RUBRIC & SVG RADAR CHART -->
-  <section class="tab-panel" id="tab-rubric" role="tabpanel">
+  <section class="tab-panel" id="tab-rubric" role="tabpanel" aria-labelledby="tabbtn-rubric">
     <div class="rubric-layout">
       <div class="card">
         <div class="section-head">
@@ -1231,7 +1009,7 @@ body {
       </div>
 
       <div class="card radar-card">
-        <div class="section-head" style="width:100%; text-align:left;">
+        <div class="section-head">
           <div>
             <h2>Biểu đồ mạng nhện (SVG Radar Chart)</h2>
             <p>Trực quan hóa cân bằng năng lực so với mục tiêu hoàn thành nghiên cứu (mức 4/5).</p>
@@ -1239,20 +1017,20 @@ body {
           <span class="tag tag-teal" id="rubricLevelBadge">Mức trung bình</span>
         </div>
 
-        <svg id="radarSvg" class="radar-svg" viewBox="0 0 440 350" role="img" aria-label="Biểu đồ Radar 4 kỹ năng Machine Learning"></svg>
+        <svg id="radarSvg" class="radar-svg" viewBox="0 0 360 330" role="img" aria-label="Biểu đồ Radar 4 kỹ năng Machine Learning"></svg>
 
         <div class="radar-legend">
-          <span><span class="legend-swatch" style="background:var(--accent-primary);"></span>Năng lực hiện tại</span>
-          <span><span class="legend-swatch" style="background:var(--accent-secondary); opacity:0.45;"></span>Mục tiêu tái lập (4.0)</span>
+          <span><span class="legend-swatch"></span>Năng lực hiện tại</span>
+          <span><span class="legend-swatch target"></span>Mục tiêu tái lập (4.0)</span>
         </div>
 
-        <div id="rubricAdviceBox" style="width:100%; text-align:left; margin-top:16px; padding:12px 14px; border-radius:var(--radius-sm); background:var(--bg-subtle); font-size:0.85rem; color:var(--text-secondary);"></div>
+        <div class="advice-box" id="rubricAdviceBox"></div>
       </div>
     </div>
   </section>
 
   <!-- TAB 4: ERROR LOG -->
-  <section class="tab-panel" id="tab-errors" role="tabpanel">
+  <section class="tab-panel" id="tab-errors" role="tabpanel" aria-labelledby="tabbtn-errors">
     <div class="card">
       <div class="section-head">
         <div>
@@ -1265,7 +1043,7 @@ body {
         <div class="error-form-grid">
           <div class="form-field">
             <label for="errTitle">Tiêu đề lỗi *</label>
-            <input class="input" id="errTitle" type="text" required placeholder="VD: Quên stratify=y khi chia tập binary mất cân bằng..." />
+            <input class="input" id="errTitle" type="text" required placeholder="VD: Quên stratify=y khi chia tập" />
           </div>
           <div class="form-field">
             <label for="errCategory">Phân loại *</label>
@@ -1286,27 +1064,29 @@ body {
           </div>
         </div>
 
-        <div class="form-field" style="margin-bottom:12px;">
+        <div class="form-field">
           <label for="errDetail">Nguyên nhân gốc &amp; Cách khắc phục *</label>
           <textarea class="textarea" id="errDetail" required placeholder="Mô tả triệu chứng, vì sao sai, và quy tắc phòng tránh cho lần sau..."></textarea>
         </div>
 
-        <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <div class="btn-row end">
           <button class="btn" type="reset">Xóa ô nhập</button>
           <button class="btn btn-primary" type="submit">+ Lưu vào Nhật ký lỗi</button>
         </div>
       </form>
     </div>
 
-    <div class="card">
+    <div>
       <div class="error-filter-bar">
         <div class="filter-pills" id="errorFilterPills"></div>
-        <input class="input search-box" id="errorSearchInput" type="search" placeholder="Tìm theo từ khóa lỗi..." />
+        <input class="input search-box" id="errorSearchInput" type="search" aria-label="Tìm trong nhật ký lỗi" placeholder="Tìm theo từ khóa lỗi..." />
       </div>
       <div class="error-list" id="errorListContainer"></div>
     </div>
   </section>
 
+  </div>
+  </main>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1986,13 +1766,13 @@ const DEFAULT_ERROR_LOGS = [
   // --- Theme ---
   function applyTheme() {
     document.documentElement.setAttribute("data-theme", state.theme === "dark" ? "dark" : "light");
-    const btn = document.getElementById("btnTheme");
-    if (btn) btn.textContent = state.theme === "dark" ? "Giao diện Sáng" : "Giao diện Tối";
+    document.getElementById("themeLabel").textContent = state.theme === "dark" ? "Nền sáng" : "Nền tối";
   }
 
   // --- Tabs ---
   function setActiveTab(tabId) {
     state.activeTab = tabId;
+    document.body.dataset.tab = tabId;
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       const isMatch = btn.dataset.tab === tabId;
       btn.classList.toggle("active", isMatch);
@@ -2073,6 +1853,7 @@ const DEFAULT_ERROR_LOGS = [
     const rm = getRoadmapStats();
     document.getElementById("overallProgressPct").textContent = `${rm.pct}%`;
     document.getElementById("overallProgressBar").style.width = `${rm.pct}%`;
+    document.getElementById("cvTrace").style.strokeDasharray = `${rm.pct} 100`;
 
     const stepperEl = document.getElementById("milestoneStepper");
     const containerEl = document.getElementById("milestonesContainer");
@@ -2082,10 +1863,10 @@ const DEFAULT_ERROR_LOGS = [
       const mDone = m.items.filter((it) => Boolean(state.checklist[it.id])).length;
       const mPct = Math.round((mDone / mTotal) * 100);
       return `
-        <div class="stepper-node ${mDone === mTotal ? "done" : ""}">
-          <div class="stepper-node-title">Mốc ${m.number}: ${escapeHtml(m.shortTitle)}</div>
-          <div class="stepper-node-meta">${mDone}/${mTotal} mục (${mPct}%)</div>
-        </div>
+        <button type="button" class="stepper-node ${mDone === mTotal ? "done" : ""}" data-jump="milestone-${escapeHtml(m.id)}">
+          <span class="stepper-node-title">Mốc ${m.number}: ${escapeHtml(m.shortTitle)}</span>
+          <span class="stepper-node-meta">${mDone}/${mTotal} mục (${mPct}%)</span>
+        </button>
       `;
     }).join("");
 
@@ -2101,26 +1882,21 @@ const DEFAULT_ERROR_LOGS = [
             <label class="check-item ${checked ? "completed" : ""}">
               <input type="checkbox" data-check-id="${escapeHtml(it.id)}" ${checked ? "checked" : ""} />
               <div class="check-body">
-                <div class="check-title">
-                  <span class="tag tag-teal" style="margin-right:6px;">${escapeHtml(it.tag)}</span>
-                  ${escapeHtml(it.title)}
-                </div>
+                <div class="check-title">${escapeHtml(it.title)}</div>
                 <div class="check-detail">${escapeHtml(it.detail)}</div>
               </div>
+              <span class="tag tag-plain">${escapeHtml(it.tag)}</span>
             </label>
           </li>
         `;
       }).join("");
 
       return `
-        <article class="milestone-card">
+        <article class="milestone-card" id="milestone-${escapeHtml(m.id)}">
           <div class="milestone-header">
-            <div class="milestone-title-wrap">
-              <div class="milestone-num">${m.number}</div>
-              <div>
-                <h3>${escapeHtml(m.title)}</h3>
-                <div class="milestone-sub">${escapeHtml(m.subtitle)}</div>
-              </div>
+            <div>
+              <h3>${escapeHtml(m.title)}</h3>
+              <div class="milestone-sub">${escapeHtml(m.subtitle)}</div>
             </div>
             <div class="milestone-progress-box">
               <div class="milestone-progress-label">${mDone}/${mTotal} hoàn thành (${mPct}%)</div>
@@ -2164,11 +1940,13 @@ const DEFAULT_ERROR_LOGS = [
     navGridEl.innerHTML = filtered.map((q, idx) => {
       const userAns = state.quiz.answers[q.id];
       let cls = "q-dot";
+      let status = "chưa trả lời";
       if (idx === state.quiz.currentIndex) cls += " current";
       if (userAns !== undefined) {
         cls += userAns === q.answer ? " correct" : " wrong";
+        status = userAns === q.answer ? "đúng" : "sai";
       }
-      return `<button type="button" class="${cls}" data-q-idx="${idx}" title="Câu ${q.id}: ${escapeHtml(q.topic)}">${q.id}</button>`;
+      return `<button type="button" class="${cls}" data-q-idx="${idx}" title="Câu ${q.id}: ${escapeHtml(q.topic)}" aria-label="Câu ${q.id}, ${status}"${idx === state.quiz.currentIndex ? ' aria-current="true"' : ""}>${q.id}</button>`;
     }).join("");
 
     // Current Question Stage
@@ -2215,12 +1993,12 @@ const DEFAULT_ERROR_LOGS = [
     stageEl.innerHTML = `
       <div class="quiz-question-card">
         <div class="q-meta">
-          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+          <div class="q-tags">
             <span class="tag tag-blue">Câu ${q.id} / ${QUIZ_DATA.length}</span>
-            <span class="tag tag-teal">${escapeHtml(q.topic)}</span>
-            <span class="tag tag-amber">${escapeHtml(q.difficulty)}</span>
+            <span class="tag tag-plain">${escapeHtml(q.topic)}</span>
+            <span class="tag tag-plain">${escapeHtml(q.difficulty)}</span>
           </div>
-          <span style="font-size:0.8rem; color:var(--text-muted);">
+          <span class="q-position">
             Hiển thị ${state.quiz.currentIndex + 1} / ${filtered.length} câu đang lọc
           </span>
         </div>
@@ -2233,12 +2011,10 @@ const DEFAULT_ERROR_LOGS = [
 
         <div class="quiz-footer-nav">
           <button type="button" class="btn" id="btnPrevQ" ${state.quiz.currentIndex === 0 ? "disabled" : ""}>← Câu trước</button>
-          <div style="display:flex; gap:8px;">
-            ${isLast
-              ? `<button type="button" class="btn btn-primary" id="btnFinishQuiz">Tổng kết điểm cuối bài</button>`
-              : `<button type="button" class="btn btn-primary" id="btnNextQ">Câu tiếp theo →</button>`
-            }
-          </div>
+          ${isLast
+            ? `<button type="button" class="btn btn-primary" id="btnFinishQuiz">Tổng kết điểm</button>`
+            : `<button type="button" class="btn btn-primary" id="btnNextQ">Câu tiếp theo →</button>`
+          }
         </div>
       </div>
     `;
@@ -2264,26 +2040,26 @@ const DEFAULT_ERROR_LOGS = [
         const tPct = Math.round((t.correct / t.total) * 100);
         return `
           <div class="summary-topic-row">
-            <span style="min-width:170px; font-weight:600;">${escapeHtml(topic)}</span>
+            <span class="summary-topic-name">${escapeHtml(topic)}</span>
             <div class="summary-bar-wrap">
               <div class="progress-track slim">
                 <div class="progress-fill" style="width:${tPct}%;"></div>
               </div>
             </div>
-            <span style="font-weight:700; min-width:74px; text-align:right;">${t.correct}/${t.total} (${tPct}%)</span>
+            <span class="summary-topic-score">${t.correct}/${t.total} (${tPct}%)</span>
           </div>
         `;
       }).join("");
 
       summaryMount.innerHTML = `
         <div class="quiz-summary">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <h3 style="font-size:1.08rem;">Tổng kết kết quả trắc nghiệm</h3>
-            <span class="tag ${pct >= 75 ? "tag-green" : pct >= 55 ? "tag-amber" : "tag-red"}" style="font-size:0.84rem; padding:4px 12px;">
+          <div class="summary-head">
+            <h3>Tổng kết kết quả trắc nghiệm</h3>
+            <span class="tag tag-lg ${pct >= 75 ? "tag-green" : pct >= 55 ? "tag-amber" : "tag-red"}">
               Điểm: ${qStats.correct} / ${qStats.total} (${pct}%)
             </span>
           </div>
-          <p style="font-size:0.88rem; color:var(--text-secondary); margin:8px 0 14px;">${escapeHtml(verdict)}</p>
+          <p class="summary-verdict">${escapeHtml(verdict)}</p>
           <div>${topicRowsHtml}</div>
         </div>
       `;
@@ -2303,7 +2079,7 @@ const DEFAULT_ERROR_LOGS = [
           <div class="skill-top">
             <div>
               <div class="skill-name">${escapeHtml(skill.name)}</div>
-              <div style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(skill.enName)}</div>
+              <div class="skill-en">${escapeHtml(skill.enName)}</div>
             </div>
             <span class="skill-score-badge" id="badge-${skill.id}">${score} / 5</span>
           </div>
@@ -2318,11 +2094,9 @@ const DEFAULT_ERROR_LOGS = [
             aria-label="Điểm kỹ năng ${escapeHtml(skill.name)}"
           />
           <div class="slider-ticks">
-            <span>1 — Mới bắt đầu</span>
-            <span>2</span>
-            <span>3 — Vững</span>
-            <span>4</span>
-            <span>5 — Thành thạo</span>
+            <span>1 · Mới bắt đầu</span>
+            <span>3 · Vững</span>
+            <span>5 · Thành thạo</span>
           </div>
           <div class="skill-desc" id="desc-${skill.id}">
             <strong>Mức ${score}:</strong> ${escapeHtml(skill.levels[score])}
@@ -2331,8 +2105,9 @@ const DEFAULT_ERROR_LOGS = [
             type="text"
             class="skill-note-input"
             data-skill-note="${skill.id}"
+            aria-label="Ghi chú minh chứng: ${escapeHtml(skill.name)}"
             value="${escapeHtml(note)}"
-            placeholder="Ghi chú minh chứng cá nhân (VD: Đã tự code GroupKFold cho bộ Ivium)..."
+            placeholder="Ghi chú minh chứng cá nhân…"
           />
         </div>
       `;
@@ -2341,9 +2116,9 @@ const DEFAULT_ERROR_LOGS = [
 
   function renderRadarChart() {
     const svg = document.getElementById("radarSvg");
-    const cx = 220;
-    const cy = 172;
-    const maxR = 104;
+    const cx = 180;
+    const cy = 164;
+    const maxR = 116;
     const levels = 5;
     const count = RUBRIC_DATA.length;
 
@@ -2367,12 +2142,7 @@ const DEFAULT_ERROR_LOGS = [
         return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
       }).join(" ");
       svgParts.push(
-        `<polygon points="${pts}" fill="${lv % 2 === 0 ? "var(--bg-subtle)" : "var(--bg-surface)"}" fill-opacity="0.7" stroke="var(--border-strong)" stroke-width="1" />`
-      );
-      // Nhãn số mức trên trục dọc
-      const lvY = cy - (lv / levels) * maxR;
-      svgParts.push(
-        `<text x="${cx + 6}" y="${(lvY + 4).toFixed(1)}" font-size="10" fill="var(--text-muted)" font-weight="600">${lv}</text>`
+        `<polygon points="${pts}" class="radar-ring${lv % 2 === 0 ? " alt" : ""}" />`
       );
     }
 
@@ -2380,7 +2150,7 @@ const DEFAULT_ERROR_LOGS = [
     RUBRIC_DATA.forEach((_, i) => {
       const outer = pointAt(i, levels);
       svgParts.push(
-        `<line x1="${cx}" y1="${cy}" x2="${outer.x.toFixed(1)}" y2="${outer.y.toFixed(1)}" stroke="var(--border-strong)" stroke-width="1" stroke-dasharray="3,3" />`
+        `<line x1="${cx}" y1="${cy}" x2="${outer.x.toFixed(1)}" y2="${outer.y.toFixed(1)}" class="radar-axis" />`
       );
     });
 
@@ -2390,40 +2160,42 @@ const DEFAULT_ERROR_LOGS = [
       return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
     }).join(" ");
     svgParts.push(
-      `<polygon points="${targetPts}" fill="var(--accent-secondary)" fill-opacity="0.10" stroke="var(--accent-secondary)" stroke-width="1.5" stroke-dasharray="5,4" />`
+      `<polygon points="${targetPts}" class="radar-target" />`
     );
 
     // 4. Đa giác năng lực hiện tại
     const userPoints = RUBRIC_DATA.map((skill, i) => pointAt(i, Number(state.rubric.scores[skill.id] || 1)));
     const userPolyStr = userPoints.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
     svgParts.push(
-      `<polygon points="${userPolyStr}" fill="var(--accent-primary)" fill-opacity="0.28" stroke="var(--accent-primary)" stroke-width="2.6" stroke-linejoin="round" />`
+      `<polygon points="${userPolyStr}" class="radar-area" />`
     );
 
+    // Nhãn số mức trên trục dọc
+    for (let lv = 1; lv <= levels; lv++) {
+      const lvY = cy - (lv / levels) * maxR;
+      svgParts.push(`<text x="${cx + 9}" y="${(lvY + 4).toFixed(1)}" class="radar-level">${lv}</text>`);
+    }
+
     // 5. Các điểm đỉnh & nhãn kỹ năng
-    const labelOffsets = [
-      { dx: 0, dy: -22, anchor: "middle" },  // Top: Xử lý dữ liệu
-      { dx: 14, dy: 4, anchor: "start" },    // Right: Mô hình hóa
-      { dx: 0, dy: 26, anchor: "middle" },   // Bottom: Trực quan hóa học thuật
-      { dx: -14, dy: 4, anchor: "end" }      // Left: Phản biện
+    // Nhãn trái/phải nằm ở góc trống dưới đỉnh, neo vào mép khung để không bao giờ bị cắt
+    const labelPos = [
+      { x: cx, y: 16, anchor: "middle" },          // Trên: Xử lý dữ liệu
+      { x: 354, y: cy + 48, anchor: "end" },       // Phải: Mô hình hóa
+      { x: cx, y: cy + maxR + 24, anchor: "middle" }, // Dưới: Trực quan hóa học thuật
+      { x: 6, y: cy + 48, anchor: "start" }        // Trái: Phản biện
     ];
 
     RUBRIC_DATA.forEach((skill, i) => {
       const val = Number(state.rubric.scores[skill.id] || 1);
       const pt = userPoints[i];
       svgParts.push(
-        `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="5.5" fill="var(--accent-primary)" stroke="var(--bg-surface)" stroke-width="2" />`
+        `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="5.5" class="radar-dot" />`
       );
 
-      const outer = pointAt(i, levels);
-      const off = labelOffsets[i];
-      const lx = outer.x + off.dx;
-      const ly = outer.y + off.dy;
+      const pos = labelPos[i];
       svgParts.push(
-        `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${off.anchor}" font-size="12" font-weight="700" fill="var(--text-primary)">${escapeHtml(skill.name)}</text>`
-      );
-      svgParts.push(
-        `<text x="${lx.toFixed(1)}" y="${(ly + 14).toFixed(1)}" text-anchor="${off.anchor}" font-size="11" font-weight="700" fill="var(--accent-primary)">(${val}/5)</text>`
+        `<text x="${pos.x}" y="${pos.y}" text-anchor="${pos.anchor}" class="radar-label">${escapeHtml(skill.name)}</text>`,
+        `<text x="${pos.x}" y="${pos.y + 18}" text-anchor="${pos.anchor}" class="radar-score">${val}/5</text>`
       );
     });
 
@@ -2489,9 +2261,9 @@ const DEFAULT_ERROR_LOGS = [
         <div class="error-card-head">
           <div>
             <div class="error-card-title">${escapeHtml(item.title)}</div>
-            <div class="error-card-meta" style="margin-top:5px;">
+            <div class="error-card-meta">
               <span class="tag ${catTagClass[item.category] || "tag-teal"}">${escapeHtml(item.category)}</span>
-              ${item.milestone ? `<span class="tag tag-teal">${escapeHtml(item.milestone)}</span>` : ""}
+              ${item.milestone ? `<span class="tag tag-plain">${escapeHtml(item.milestone)}</span>` : ""}
               <span>${escapeHtml(item.createdAt || "")}</span>
             </div>
           </div>
@@ -2558,6 +2330,16 @@ const DEFAULT_ERROR_LOGS = [
     reader.readAsText(file);
   }
 
+  function smoothBehavior() {
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  }
+
+  // Sau khi đổi câu, kéo về đầu câu hỏi nếu nó đã trôi lên khỏi màn hình
+  function showQuestionTop() {
+    const stage = document.getElementById("quizStage");
+    if (stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ block: "start" });
+  }
+
   // --- EVENT BINDING ---
   function bindEvents() {
     // Tabs
@@ -2565,6 +2347,7 @@ const DEFAULT_ERROR_LOGS = [
       const btn = e.target.closest(".tab-btn");
       if (!btn) return;
       setActiveTab(btn.dataset.tab);
+      window.scrollTo(0, 0);
     });
 
     // Theme
@@ -2591,6 +2374,13 @@ const DEFAULT_ERROR_LOGS = [
       state.checklist[cb.dataset.checkId] = cb.checked;
       saveState();
       renderRoadmap();
+      // Danh sách vừa vẽ lại: trả focus về đúng ô để dùng tiếp bằng bàn phím
+      document.querySelector(`input[data-check-id="${cb.dataset.checkId}"]`).focus({ preventScroll: true });
+    });
+
+    document.getElementById("milestoneStepper").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-jump]");
+      if (btn) document.getElementById(btn.dataset.jump).scrollIntoView({ behavior: smoothBehavior(), block: "start" });
     });
 
     // Tab 2: Quiz filters, navigation, answers
@@ -2627,16 +2417,18 @@ const DEFAULT_ERROR_LOGS = [
         state.quiz.currentIndex = Math.max(0, state.quiz.currentIndex - 1);
         saveState(true);
         renderQuiz();
+        showQuestionTop();
       } else if (e.target.closest("#btnNextQ")) {
         const maxIdx = getFilteredQuestions().length - 1;
         state.quiz.currentIndex = Math.min(maxIdx, state.quiz.currentIndex + 1);
         saveState(true);
         renderQuiz();
+        showQuestionTop();
       } else if (e.target.closest("#btnFinishQuiz")) {
         state.quiz.showSummary = true;
         saveState(true);
         renderQuiz();
-        document.getElementById("quizSummaryMount").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        document.getElementById("quizSummaryMount").scrollIntoView({ behavior: smoothBehavior(), block: "nearest" });
       }
     });
 

@@ -651,6 +651,40 @@ h1, h2, h3 { line-height: 1.3; text-wrap: balance; }
 .term-panel p + p { margin-top: 8px; }
 .term-name { font-weight: 700; }
 
+/* Hình minh họa thuật ngữ */
+.term-art {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  margin: 14px auto 0;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+}
+.art-fa { fill: var(--accent-primary); }
+.art-fb { fill: var(--accent-secondary); }
+.art-fm { fill: var(--border-strong); }
+.art-fr { fill: var(--color-danger); }
+.art-fs { fill: var(--bg-hover); }
+.art-sq { fill: var(--color-danger-soft); stroke: var(--color-danger); stroke-width: 1; }
+.art-la, .art-lb, .art-lm, .art-lr, .art-lt, .art-ld, .art-ldr, .art-box {
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.art-la { stroke: var(--accent-primary); }
+.art-lt { stroke: var(--accent-primary); stroke-width: 7; }
+.art-lb { stroke: var(--accent-secondary); }
+.art-lm, .art-box { stroke: var(--border-strong); stroke-width: 1.5; }
+.art-box { fill: var(--bg-hover); }
+.art-lr { stroke: var(--color-danger); }
+.art-ld { stroke: var(--text-muted); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.art-ldr { stroke: var(--color-danger); stroke-width: 1.8; stroke-dasharray: 4 4; }
+.art-t { fill: var(--text-primary); font-size: 12px; }
+.art-on { fill: var(--on-accent); font-size: 12px; font-weight: 700; }
+.art-big { fill: var(--text-primary); font-size: 20px; }
+
 .options-list { display: grid; gap: 10px; }
 
 .option-btn {
@@ -880,6 +914,8 @@ h1, h2, h3 { line-height: 1.3; text-wrap: balance; }
   .check-item { grid-template-columns: minmax(0, 1fr) auto auto; }
   .check-item > .tag { display: inline-block; margin: 0 8px 0 16px; }
   .quiz-nav-grid { grid-template-columns: repeat(auto-fill, minmax(36px, 1fr)); gap: 7px; }
+  .term-panel { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: center; }
+  .term-art { margin: 0; }
   .summary-topic-row { grid-template-columns: 230px 1fr 90px; }
   .summary-bar-wrap { grid-column: 2; grid-row: 1; }
   .summary-topic-score { text-align: right; }
@@ -1732,6 +1768,80 @@ const QUIZ_TERMS = {
   20: ["cay", "catboost", "phi_tuyen", "dac_trung"]
 };
 
+// Hình minh họa cho từng thuật ngữ, khung 240 × 130. Màu lấy từ class CSS .art-* nên tự đổi theo Sáng/Tối.
+// Hậu tố class: a = ngọc, b = navy, m = xám, r = đỏ; "f" = tô, "l" = nét
+const TERM_ART = (() => {
+  const C = (x, y, cls = "fa", r = 5) => `<circle cx="${x}" cy="${y}" r="${r}" class="art-${cls}"/>`;
+  const B = (x, y, w, h, cls = "fa", rx = 3) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" class="art-${cls}"/>`;
+  const P = (d, cls = "la", extra = "") => `<path d="${d}" class="art-${cls}" ${extra}/>`;
+  const L = (x1, y1, x2, y2, cls = "lm") => P(`M${x1} ${y1}L${x2} ${y2}`, cls);
+  const T = (x, y, s, anchor = "middle", cls = "t") => `<text x="${x}" y="${y}" text-anchor="${anchor}" class="art-${cls}">${s}</text>`;
+  const dots = (list, cls, r) => list.map(([x, y]) => C(x, y, cls, r)).join("");
+  const arrow = (x1, y1, x2, y2, cls = "la") => {
+    const a = Math.atan2(y2 - y1, x2 - x1);
+    const p = (d) => `${(x2 - 8 * Math.cos(a + d)).toFixed(1)} ${(y2 - 8 * Math.sin(a + d)).toFixed(1)}`;
+    return P(`M${x1} ${y1}L${x2} ${y2}M${p(0.5)}L${x2} ${y2}L${p(-0.5)}`, cls);
+  };
+  const axes = (x = 24, y = 104, w = 200, h = 92) => P(`M${x} ${y - h}V${y}H${x + w}`, "lm");
+  const CV = "M14 84C50 82 84 80 108 70C128 61 134 22 150 22C166 22 166 50 182 50C200 50 214 36 226 22C224 50 214 66 192 70C160 76 136 78 122 88C108 98 104 118 90 118C74 118 72 100 54 96C38 93 22 92 14 84Z";
+  const cv = (x, y, k, cls = "la") => `<g transform="translate(${x} ${y}) scale(${k})">${P(CV, cls)}</g>`;
+  const beaker = (x, y, w, h) => B(x + 2, y + h * 0.3, w - 4, h * 0.7 - 2, "fs", 4) + P(`M${x} ${y}V${y + h - 6}Q${x} ${y + h} ${x + 6} ${y + h}H${x + w - 6}Q${x + w} ${y + h} ${x + w} ${y + h - 6}V${y}`, "lm");
+  const row = (n, x, y, gap, fn) => Array.from({ length: n }, (_, i) => fn(x + i * gap, y, i)).join("");
+  const WIGGLE = "M20 90C30 20 44 20 54 62S78 110 90 50S112 20 124 66";
+
+  return {
+    dac_trung: row(4, 40, 14, 42, (x, y, c) => row(4, 0, 0, 1, (_, __, r) => B(x, y + r * 22, 38, 18, c === 1 ? "fa" : r ? "fs" : "fm"))) + T(120, 122, "1 dòng = 1 mẫu, 1 cột = 1 đặc trưng"),
+    nhan: row(3, 28, 18, 68, (x, y, i) => P(`M${x} ${y + 18}L${x + 24} ${y}L${x + 48} ${y + 18}V${y + 78}H${x}Z`, "box") + B(x + 5, y + 36, 38, 22, i === 1 ? "fr" : "fa") + T(x + 24, y + 51, i === 1 ? "nhiễm" : "sạch", "middle", "on")) + T(120, 122, "nhãn dán sẵn trên từng mẫu"),
+    mo_hinh: cv(2, 30, 0.27, "lt") + arrow(70, 50, 88, 50, "lm") + B(94, 26, 66, 48, "fa", 8) + T(127, 54, "mô hình", "middle", "on") + arrow(166, 50, 184, 50, "lm") + T(212, 54, "“sạch”") + T(33, 100, "số liệu") + T(212, 100, "dự đoán"),
+    supervised: dots([[24, 30], [38, 48], [22, 62], [46, 26]], "fa", 6) + dots([[78, 58], [92, 76], [72, 82], [94, 50]], "fb", 6) + L(30, 94, 90, 18, "ld") + L(120, 12, 120, 100) + dots([[152, 32], [166, 46], [148, 50], [198, 70], [212, 82], [196, 88]], "fm", 6) + `<circle cx="156" cy="43" r="23" class="art-ld"/><circle cx="202" cy="80" r="23" class="art-ld"/>` + T(58, 122, "có đáp án") + T(180, 122, "tự tìm nhóm"),
+    phan_loai_hoi_quy: dots([[24, 30], [40, 42], [26, 56], [48, 24]], "fa", 6) + dots([[74, 62], [92, 78], [72, 86], [94, 54]], "fb", 6) + L(26, 92, 92, 20, "lm") + L(120, 12, 120, 100) + P("M138 14V96H226", "lm") + L(144, 88, 220, 24, "la") + dots([[154, 72], [170, 74], [184, 48], [202, 46]], "fb", 5) + T(58, 122, "chọn tên nhóm") + T(180, 122, "đoán con số"),
+    linear_reg: axes() + L(34, 92, 212, 24, "la") + dots([[48, 78], [74, 86], [96, 60], [120, 68], [146, 42], [172, 48], [196, 24]], "fb") + T(124, 122, "diện tích nhà") + T(34, 20, "giá", "start"),
+    logistic_reg: axes(40, 104, 184) + L(40, 58, 220, 58, "ld") + P("M44 100C110 100 112 82 130 58S152 18 220 16", "la") + T(34, 20, "1", "end") + T(34, 62, "0.5", "end") + T(34, 106, "0", "end") + T(132, 122, "tổng điểm → xác suất"),
+    knn: `<circle cx="112" cy="62" r="42" class="art-ld"/>` + dots([[90, 44], [122, 34], [136, 70], [102, 90]], "fa", 6) + C(84, 74, "fb", 6) + dots([[34, 30], [50, 88], [24, 62]], "fb", 6) + dots([[186, 28], [206, 66], [180, 92]], "fa", 6) + C(112, 62, "fr", 9) + T(112, 66, "?", "middle", "on") + T(120, 122, "5 điểm gần nhất: 4 ngọc, 1 lam"),
+    pca: dots([[50, 88], [68, 70], [74, 88], [88, 66], [98, 78], [106, 52], [118, 68], [130, 46], [140, 60], [150, 36], [164, 48], [176, 26], [186, 38], [84, 80], [128, 58]], "fm") + arrow(40, 94, 200, 20, "la") + arrow(120, 57, 107, 29, "lb") + T(206, 20, "PC1", "start") + T(98, 22, "PC2", "end") + T(120, 122, "PC1: hướng dữ liệu trải rộng nhất"),
+    giam_chieu: row(18, 14, 0, 6, (x, _, i) => B(x, 40 + 14 * Math.sin(i / 2.2), 4, 56 - 14 * Math.sin(i / 2.2), "fm", 1)) + arrow(130, 66, 160, 66) + row(3, 176, 0, 16, (x, _, i) => B(x, 34 + i * 18, 12, 62 - i * 18, "fa")) + T(66, 122, "1040 cột") + T(198, 122, "vài chục cột"),
+    tuong_quan: axes() + P("M30 84C60 84 66 30 100 30S140 80 168 74S200 40 216 34", "la") + P("M30 92C60 92 66 40 100 40S140 90 168 84S200 50 216 44", "lb") + T(124, 122, "hai cột lên xuống cùng nhau"),
+    baseline: axes() + B(64, 52, 40, 52, "fm") + B(146, 30, 40, 74, "fa") + L(28, 52, 222, 52, "ld") + T(84, 122, "mốc: KNN") + T(166, 122, "CatBoost") + T(166, 24, "tốt hơn mốc"),
+    mse: axes() + L(34, 88, 216, 34, "la") + B(62, 58, 22, 22, "sq", 0) + C(62, 58, "fb") + B(110, 65, 9, 9, "sq", 0) + C(110, 74, "fb") + B(164, 14, 35, 35, "sq", 0) + C(164, 14, "fb") + T(124, 122, "ô vuông càng to = sai càng nặng"),
+    ngoai_lai: axes() + dots([[46, 84], [62, 76], [76, 86], [90, 74], [104, 82], [120, 72], [136, 82], [152, 74]], "fa") + C(192, 24, "fr", 7) + `<circle cx="192" cy="24" r="14" class="art-ldr"/>` + T(170, 28, "điểm lạ", "end"),
+    phi_tuyen: P("M20 12V100H108", "lm") + L(26, 92, 102, 22, "la") + P("M134 12V100H222", "lm") + P("M140 92C160 10 190 10 216 92", "lb") + T(64, 122, "tuyến tính") + T(178, 122, "phi tuyến"),
+    huan_luyen: axes() + row(6, 36, 0, 30, (x, _, i) => { const h = [84, 60, 42, 30, 22, 18][i]; return B(x, 104 - h, 20, h, i === 5 ? "fa" : "fm"); }) + T(124, 122, "học càng lâu, sai số càng giảm"),
+    trong_so: P("M60 24L176 58", "la", 'style="stroke-width:9"') + P("M60 60L176 60", "la", 'style="stroke-width:4"') + P("M60 96L176 62", "la", 'style="stroke-width:1"') + dots([[56, 24], [56, 60], [56, 96]], "fb", 10) + C(182, 60, "fa", 15) + T(120, 122, "nét dày = ảnh hưởng mạnh"),
+    cau_hinh: [["depth", 128], ["learning_rate", 156], ["λ", 200]].map(([n, x], i) => { const y = 28 + i * 34; return T(98, y + 4, n, "end") + L(112, y, 224, y) + C(x, y, "fa", 8); }).join("") + T(120, 126, "người dùng tự chỉnh"),
+    train_val_test: B(14, 34, 126, 40, "fa") + B(143, 34, 40, 40, "fb") + B(186, 34, 40, 40, "fm") + T(77, 59, "Train", "middle", "on") + T(163, 59, "Val", "middle", "on") + T(206, 59, "Test") + T(77, 98, "học") + T(163, 98, "thi thử") + T(207, 98, "thi thật"),
+    leakage: B(18, 40, 76, 48, "fa", 8) + B(146, 40, 76, 48, "fm", 8) + T(56, 68, "Train", "middle", "on") + T(184, 68, "Test") + P("M184 36C170 6 76 6 60 32", "ldr") + P("M69 29L60 34L59 23", "lr") + T(120, 122, "thông tin Test lọt vào lúc học"),
+    standardization: P("M10 96H100M140 96H230", "lm") + P("M14 94C24 94 24 30 30 30S36 94 46 94", "la") + P("M40 94C62 94 62 58 74 58S86 94 98 94", "lb") + arrow(108, 66, 132, 66, "lm") + P("M150 94C172 94 172 38 185 38S198 94 220 94", "la") + P("M150 94C174 94 174 42 185 42S196 94 220 94", "lb") + T(55, 122, "lệch thang") + T(185, 122, "cùng thang"),
+    fit_transform: [["70", 24], ["50", 54], ["30", 84]].map(([n, y], i) => B(16, y - 12, 44, 24, "fs") + T(38, y + 5, n) + B(180, y - 12, 44, 24, "fa") + T(202, y + 5, ["20", "0", "−20"][i], "middle", "on")).join("") + B(88, 36, 64, 36, "fb", 8) + T(120, 59, "− 50", "middle", "on") + arrow(64, 54, 84, 54, "lm") + arrow(156, 54, 176, 54, "lm") + T(120, 26, "fit: TB = 50") + T(120, 122, "transform: trừ 50 cho mọi số"),
+    chu_ky: cv(34, 6, 0.72, "la") + cv(37, 10, 0.72, "lb") + cv(31, 2, 0.72, "lm") + T(120, 122, "3 lần quét gần như trùng nhau"),
+    chia_ngau_nhien: row(10, 14, 20, 21.5, (x, y, i) => B(x, y, 18, 18, "fm")) + arrow(120, 44, 120, 60, "lm") + row(8, 14, 68, 21.5, (x, y) => B(x, y, 18, 18, "fa")) + row(2, 192, 68, 21.5, (x, y) => B(x, y, 18, 18, "fb")) + T(98, 110, "80% Train") + T(210, 110, "Test"),
+    cross_val: row(5, 0, 8, 1, (_, y, r) => T(46, y + 13 + r * 19, "Lần " + (r + 1), "end") + row(5, 54, y + r * 19, 34, (x, yy, c) => B(x, yy, 31, 16, c === r ? "fb" : "fa"))) + B(62, 111, 11, 11, "fa") + T(78, 121, "học", "start") + B(130, 111, 11, 11, "fb") + T(146, 121, "kiểm tra", "start"),
+    feature_sel: axes() + row(12, 30, 0, 16, (x, _, i) => { const h = [20, 34, 74, 28, 18, 82, 66, 24, 30, 58, 20, 26][i]; return B(x, 104 - h, 11, h, h > 50 ? "fa" : "fs"); }) + T(124, 122, "giữ cột ngọc, bỏ phần còn lại"),
+    loss_curve: axes() + P("M30 18C54 76 90 88 216 94", "la") + P("M30 14C54 58 90 68 216 72", "lb") + T(216, 64, "Validation", "end") + T(216, 89, "Train", "end") + T(34, 122, "loss theo số vòng học", "start"),
+    overfitting: axes(16, 104, 212) + P("M24 88C36 88 36 50 48 50C60 50 60 82 72 82C85 82 85 44 98 44C111 44 111 66 124 66C137 66 137 30 150 30C164 30 164 54 178 54C193 54 193 20 208 20", "lr") + L(24, 82, 212, 30, "ld") + dots([[24, 88], [48, 50], [72, 82], [98, 44], [124, 66], [150, 30], [178, 54], [208, 20]], "fb") + T(122, 122, "đường đỏ uốn theo cả nhiễu"),
+    vong_lap: row(3, 36, 30, 72, (x, y, i) => L(x, y, x - 16, y + 34) + L(x, y, x + 16, y + 34) + C(x, y, "fa", 8) + B(x - 25, y + 32, 18, 14, "fb") + B(x + 7, y + 32, 18, 14, "fb") + (i ? T(x - 36, y + 26, "+", "middle", "big") : "")) + T(216, 56, "…", "middle", "big") + T(120, 116, "mỗi vòng thêm một cây"),
+    regularization: `<g transform="translate(-8 0) scale(.8 .9)">${P(WIGGLE, "lr")}</g>` + arrow(106, 54, 134, 54, "lm") + P("M148 82C170 34 200 34 224 62", "la") + T(52, 122, "quá phức tạp") + T(186, 122, "đơn giản hơn"),
+    l1_l2: L(14, 56, 106, 56) + L(60, 10, 60, 102) + P("M60 20L96 56L60 92L24 56Z", "la") + L(134, 56, 226, 56) + L(180, 10, 180, 102) + `<circle cx="180" cy="56" r="36" class="art-lb"/>` + T(60, 122, "L1: |3| + |−4|") + T(180, 122, "L2: 3² + 4²"),
+    cay: L(120, 22, 66, 58) + L(120, 22, 174, 58) + L(66, 58, 36, 96) + L(66, 58, 96, 96) + C(120, 22, "fa", 12) + T(120, 26, "?", "middle", "on") + C(66, 58, "fa", 12) + T(66, 62, "?", "middle", "on") + B(150, 48, 50, 22, "fb") + T(175, 63, "sạch", "middle", "on") + B(10, 92, 50, 22, "fr") + T(35, 107, "nhiễm", "middle", "on") + B(74, 92, 50, 22, "fb") + T(99, 107, "sạch", "middle", "on") + T(80, 34, "có", "end") + T(158, 34, "không", "start"),
+    catboost: axes() + row(4, 40, 0, 46, (x, _, i) => { const h = [82, 48, 26, 12][i]; return B(x, 104 - h, 30, h, i === 3 ? "fa" : "fm") + T(x + 15, 120, "Cây " + (i + 1)); }) + T(220, 22, "lỗi còn lại", "end"),
+    mat_can_bang: row(4, 0, 18, 1, (_, y, r) => row(10, 30, y + r * 22, 20, (x, yy, c) => C(x, yy, r === 2 && c === 6 ? "fr" : "fm", 7))) + T(120, 118, "39 mẫu xám, chỉ 1 mẫu đỏ"),
+    accuracy: row(2, 0, 34, 1, (_, y, r) => row(5, 56, y + r * 36, 32, (x, yy, c) => C(x, yy, r * 5 + c === 7 ? "fr" : "fa", 12) + T(x, yy + 5, r * 5 + c === 7 ? "✕" : "✓", "middle", "on"))) + T(120, 116, "đúng 9 trên 10 = 90%"),
+    recall: row(11, 20, 48, 20, (x, y, i) => i < 8 ? C(x, y, "fa", 8) : `<circle cx="${x}" cy="${y}" r="7" class="art-ldr"/>`) + T(90, 82, "tìm được 8") + T(200, 82, "sót 3") + T(120, 116, "recall = 8 / 11 ≈ 73%"),
+    precision: row(10, 30, 48, 20, (x, y, i) => P(`M${x - 7} ${y + 6}C${x - 4} ${y} ${x - 6} ${y - 9} ${x} ${y - 9}S${x + 4} ${y} ${x + 7} ${y + 6}Z`, i < 9 ? "fa" : "fr") + C(x, y + 9, i < 9 ? "fa" : "fr", 2)) + T(110, 82, "báo đúng 9") + T(210, 82, "sai 1") + T(120, 116, "precision = 9 / 10 = 90%"),
+    fp_fn: T(122, 16, "báo có") + T(194, 16, "báo không") + T(76, 46, "thật có", "end") + T(76, 88, "thật không", "end") + B(88, 24, 68, 36, "fa") + B(160, 24, 68, 36, "fr") + B(88, 64, 68, 36, "fr") + B(160, 64, 68, 36, "fa") + T(122, 47, "đúng", "middle", "on") + T(194, 47, "FN", "middle", "on") + T(122, 87, "FP", "middle", "on") + T(194, 87, "đúng", "middle", "on") + T(120, 122, "hai ô đỏ là hai kiểu sai"),
+    f1: [["Precision", 120, "100%", "fb"], ["Recall", 12, "10%", "fb"], ["F1", 21.8, "18%", "fa"]].map(([n, w, v, cls], i) => { const y = 14 + i * 32; return T(66, y + 15, n, "end") + B(74, y, w, 22, cls) + T(74 + w + 6, y + 15, v, "start"); }).join("") + T(120, 122, "một bên thấp kéo F1 xuống"),
+    support: axes() + [[60, 40, "lớp A"], [124, 25, "lớp B"], [188, 8, "lớp C"]].map(([x, n, t]) => B(x - 18, 104 - n * 1.8, 36, n * 1.8, n === 8 ? "fr" : "fa") + T(x, 98 - n * 1.8, String(n)) + T(x, 122, t)).join(""),
+    trung_binh: T(46, 38, "thường", "end") + B(54, 20, 30, 28, "fa") + T(69, 39, "10", "middle", "on") + B(88, 20, 30, 28, "fb") + T(103, 39, "4", "middle", "on") + T(196, 39, "= 7", "start") + T(46, 84, "hệ số", "end") + B(54, 66, 30, 28, "fa") + T(69, 85, "10", "middle", "on") + row(3, 88, 66, 34, (x, y) => B(x, y, 30, 28, "fb") + T(x + 15, y + 19, "4", "middle", "on")) + T(196, 85, "= 5.5", "start") + T(120, 122, "điểm 4 hệ số 3 nên tính 3 lần"),
+    thang_log: T(16, 16, "thang thường", "start") + L(20, 36, 220, 36) + dots([[20, 36], [22, 36], [216, 36]], "fb", 6) + T(16, 72, "thang log", "start") + L(20, 90, 220, 90) + dots([[36, 90], [120, 90], [204, 90]], "fa", 6) + T(36, 112, "10⁻¹⁰") + T(120, 112, "10⁻⁸") + T(204, 112, "10⁻⁶"),
+    nong_do: beaker(30, 14, 68, 86) + dots([[52, 62], [78, 82]], "fa") + beaker(142, 14, 68, 86) + dots([[154, 50], [170, 46], [188, 52], [200, 60], [156, 68], [174, 64], [190, 72], [160, 86], [178, 84], [198, 88]], "fa") + T(64, 122, "loãng") + T(176, 122, "đặc"),
+    dien_the_dong: B(24, 26, 58, 66, "fs", 0) + P("M24 12V92H82V84M82 68V12", "lm") + B(80, 69, 76, 14, "fs", 0) + P("M82 68H160M82 84H160", "lm") + arrow(94, 76, 150, 76, "la") + arrow(12, 28, 12, 90, "lb") + T(96, 40, "mực nước = điện thế", "start") + T(120, 116, "nước chảy = dòng điện"),
+    dien_cuc: beaker(62, 24, 116, 80) + B(108, 8, 24, 76, "fm", 2) + arrow(152, 66, 136, 66, "la") + T(157, 70, "e⁻", "start") + arrow(104, 84, 86, 84, "la") + T(82, 88, "e⁻", "end") + T(120, 122, "nơi electron ra vào"),
+    duong_cv: axes(24, 104, 204, 96) + cv(26, 2, 0.8) + P("M103 55L112.4 58L107 66", "la") + P("M187 52L179.6 58L188 63", "la") + T(226, 122, "điện thế →", "end") + T(30, 16, "tín hiệu", "start"),
+    oxy_khu: cv(22, 6, 0.8) + C(142, 24, "fr", 5) + C(94, 100, "fb", 5) + T(132, 18, "đỉnh oxy hóa", "end") + T(106, 116, "đỉnh khử", "start"),
+    dft_docking: P("M130 14H212Q222 14 222 24V92Q222 102 212 102H130V76L156 58L130 40Z", "fs") + P("M130 40L156 58L130 76", "lm") + P("M88 40L114 58L88 76H44V40Z", "fa") + arrow(24, 90, 92, 90, "lm") + T(120, 122, "phân tử khớp vào khe như chìa vào ổ"),
+    sua_nen: dots([[24, 24], [48, 44], [30, 70], [58, 90], [78, 22], [88, 62], [104, 92], [112, 34], [150, 22], [170, 86], [184, 44], [204, 78], [216, 28], [140, 90], [66, 62], [200, 98]], "fm", 8) + C(140, 58, "fa", 8) + `<circle cx="140" cy="58" r="16" class="art-ldr"/>` + T(120, 124, "chất cần tìm lẫn giữa nhiều thứ khác")
+  };
+})();
+
 const RUBRIC_DATA = [
   {
     id: "data_processing",
@@ -2098,9 +2208,12 @@ const DEFAULT_ERROR_LOGS = [
         </div>
         ${active ? `
           <div class="term-panel" role="status">
-            <p class="term-name">${escapeHtml(active.name)}</p>
-            <p>${escapeHtml(active.what)}</p>
-            <p><strong>Ví dụ:</strong> ${escapeHtml(active.ex)}</p>
+            <div>
+              <p class="term-name">${escapeHtml(active.name)}</p>
+              <p>${escapeHtml(active.what)}</p>
+              <p><strong>Ví dụ:</strong> ${escapeHtml(active.ex)}</p>
+            </div>
+            ${TERM_ART[openTerm] ? `<svg class="term-art" viewBox="0 0 240 130" aria-hidden="true">${TERM_ART[openTerm]}</svg>` : ""}
           </div>
         ` : ""}
       </div>

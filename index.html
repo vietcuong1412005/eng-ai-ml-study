@@ -203,15 +203,41 @@ h1, h2, h3 { line-height: 1.3; text-wrap: balance; }
   line-height: 1.45;
 }
 
-.topbar-actions {
+/* Nút cài đặt: giấu trạng thái lưu, Xuất/Nhập và Sáng/Tối */
+.brand-text { flex: 1; min-width: 0; }
+.settings { position: relative; flex-shrink: 0; }
+
+.settings-btn {
+  width: 44px;
+  height: 44px;
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 8px;
-  margin-top: 14px;
+  place-items: center;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--nav-text);
+  transition: background 0.15s ease, color 0.15s ease;
 }
+.settings-btn:hover, .settings-btn[aria-expanded="true"] { background: var(--nav-active); color: var(--nav-text-strong); }
+
+.settings-menu {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 240px;
+  display: grid;
+  gap: 2px;
+  padding: 8px;
+  background: var(--nav-hover);
+  border: 1px solid var(--nav-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+.settings-menu[hidden] { display: none; }
 
 .save-badge {
-  grid-column: 1 / -1;
+  padding: 6px 10px 8px;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -305,15 +331,14 @@ h1, h2, h3 { line-height: 1.3; text-wrap: balance; }
 .btn-sm { min-height: 40px; padding: 6px 12px; font-size: 0.86rem; }
 
 .btn-nav {
-  min-height: 40px;
-  padding: 6px 8px;
-  font-size: 0.84rem;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 8px 10px;
   background: transparent;
-  border-color: var(--nav-border);
+  border-color: transparent;
   color: var(--nav-text);
 }
-.btn-nav .icon { width: 17px; height: 17px; }
-.btn-nav:hover:not(:disabled) { background: var(--nav-hover); border-color: var(--nav-border); color: var(--nav-text-strong); }
+.btn-nav:hover:not(:disabled) { background: var(--nav-active); border-color: transparent; color: var(--nav-text-strong); }
 
 /* ---------- Dải chỉ số tổng quan ---------- */
 .kpi-strip {
@@ -601,6 +626,31 @@ h1, h2, h3 { line-height: 1.3; text-wrap: balance; }
 .q-title-vi { max-width: 68ch; font-size: 1.2rem; font-weight: 700; line-height: 1.45; }
 .q-title-en { max-width: 72ch; margin: 6px 0 20px; font-size: 0.96rem; color: var(--text-secondary); }
 
+/* Thẻ thuật ngữ: bấm từ nào mới hiện giải thích từ đó */
+.q-terms { margin-bottom: 20px; }
+.q-terms-label { margin-bottom: 8px; font-size: 0.92rem; font-weight: 600; color: var(--text-secondary); }
+
+.term-btn {
+  min-height: 38px;
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--accent-primary-soft);
+  color: var(--accent-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: left;
+  transition: border-color 0.15s ease;
+}
+.term-btn:hover { border-color: var(--accent-primary); }
+.term-btn[aria-expanded="true"] { background: var(--accent-primary); color: var(--on-accent); }
+
+.term-panel { margin-top: 10px; padding: 16px; border-radius: var(--radius-md); background: var(--bg-subtle); line-height: 1.65; }
+.term-panel p { max-width: 68ch; }
+.term-panel p + p { margin-top: 8px; }
+.term-name { font-weight: 700; }
+
 .options-list { display: grid; gap: 10px; }
 
 .option-btn {
@@ -854,19 +904,15 @@ h1, h2, h3 { line-height: 1.3; text-wrap: balance; }
     gap: 28px;
     padding: 24px 16px;
   }
-  .brand { flex-wrap: wrap; padding: 0 8px; }
-  .brand > div:last-child { flex-basis: 100%; }
+  .brand { flex-wrap: wrap; justify-content: space-between; padding: 0 0 0 8px; }
+  .brand-text { order: 3; flex-basis: 100%; }
   .brand p { margin-top: 6px; }
 
-  .tabs-nav { position: static; display: grid; grid-template-columns: 1fr; padding: 0; border: 0; }
+  .tabs-nav { position: static; z-index: auto; display: grid; grid-template-columns: 1fr; padding: 0; border: 0; }
   .tab-btn { flex-direction: row; justify-content: flex-start; gap: 12px; min-height: 46px; padding: 8px 12px; font-size: 0.94rem; text-align: left; }
   .tab-short { display: none; }
   .tab-long { display: inline; }
   .tab-pill { position: static; margin-left: auto; font-size: 0.82rem; }
-
-  .topbar-actions { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--nav-border); grid-template-columns: 1fr 1fr; }
-  .save-badge { padding: 0 8px 4px; }
-  #btnTheme { grid-column: 1 / -1; }
 
   .quiz-summary { scroll-margin-bottom: 24px; }
   .toast { bottom: 24px; }
@@ -892,9 +938,29 @@ h1, h2, h3 { line-height: 1.3; text-wrap: balance; }
       <div class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 240 140"><path d="M14 84 C50 82 84 80 108 70 C128 61 134 22 150 22 C166 22 166 50 182 50 C200 50 214 36 226 22 C224 50 214 66 192 70 C160 76 136 78 122 88 C108 98 104 118 90 118 C74 118 72 100 54 96 C38 93 22 92 14 84 Z" /></svg>
       </div>
-      <div>
+      <div class="brand-text">
         <h1>ML Milk Research</h1>
         <p>Tự học Machine Learning và tái lập bài báo cảm biến điện hóa phát hiện kháng sinh trong sữa (ACS AMI 2023)</p>
+      </div>
+      <div class="settings" id="settings">
+        <button class="settings-btn" id="btnSettings" type="button" aria-expanded="false" aria-controls="settingsMenu" aria-label="Cài đặt và sao lưu" title="Cài đặt và sao lưu">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9" /><circle cx="16" cy="7" r="3" /><circle cx="8" cy="17" r="3" /></svg>
+        </button>
+        <div class="settings-menu" id="settingsMenu" hidden>
+          <span class="save-badge" id="saveStatus" title="Tiến độ tự động lưu vào localStorage">
+            <span class="save-dot"></span> Đã lưu tự động
+          </span>
+          <button class="btn btn-nav" id="btnExport" type="button" title="Xuất dữ liệu tiến độ ra tệp .json">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M8 11l4 4 4-4M5 20h14" /></svg>Xuất dữ liệu (.json)
+          </button>
+          <button class="btn btn-nav" id="btnImport" type="button" title="Nhập dữ liệu tiến độ từ tệp .json">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 20h14" /></svg>Nhập dữ liệu (.json)
+          </button>
+          <input type="file" id="importFileInput" accept=".json,application/json" hidden />
+          <button class="btn btn-nav" id="btnTheme" type="button" title="Chuyển chế độ Sáng / Tối">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 3.5v17M12 7.5h4.5M12 12h8M12 16.5h4.5" /></svg><span id="themeLabel">Nền tối</span>
+          </button>
+        </div>
       </div>
     </div>
 
@@ -920,22 +986,6 @@ h1, h2, h3 { line-height: 1.3; text-wrap: balance; }
         <span class="tab-pill" id="pillErrors">0</span>
       </button>
     </nav>
-
-    <div class="topbar-actions">
-      <span class="save-badge" id="saveStatus" title="Tiến độ tự động lưu vào localStorage">
-        <span class="save-dot"></span> Đã lưu tự động
-      </span>
-      <button class="btn btn-nav" id="btnExport" type="button" title="Xuất dữ liệu tiến độ ra tệp .json">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M8 11l4 4 4-4M5 20h14" /></svg>Xuất .json
-      </button>
-      <button class="btn btn-nav" id="btnImport" type="button" title="Nhập dữ liệu tiến độ từ tệp .json">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 20h14" /></svg>Nhập .json
-      </button>
-      <input type="file" id="importFileInput" accept=".json,application/json" hidden />
-      <button class="btn btn-nav" id="btnTheme" type="button" title="Chuyển chế độ Sáng / Tối">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 3.5v17M12 7.5h4.5M12 12h8M12 16.5h4.5" /></svg><span id="themeLabel">Nền tối</span>
-      </button>
-    </div>
   </header>
 
   <main class="app-main">
@@ -1605,6 +1655,83 @@ const QUIZ_DATA = [
   }
 ];
 
+// Từ điển thuật ngữ cho người mới: what = là gì, ex = ví dụ dễ hình dung
+const GLOSSARY_DATA = {
+  dac_trung: { name: "Đặc trưng (feature)", what: "Một con số mô tả mẫu, giống một cột trong bảng Excel. Mỗi mẫu là một dòng, mỗi đặc trưng là một cột.", ex: "Một đường cong CV được đo ở 1040 điểm, nên mỗi mẫu sữa có 1040 cột số." },
+  nhan: { name: "Nhãn (label)", what: "Đáp án đúng đã biết sẵn của một mẫu. Mô hình học bằng cách so dự đoán của nó với nhãn.", ex: "Mẫu sữa này có nhãn “milk” (sạch), mẫu kia có nhãn nồng độ 10⁻⁸ M." },
+  mo_hinh: { name: "Mô hình (model)", what: "Một công thức hoặc bộ quy tắc nhận số liệu vào và đưa ra dự đoán. Máy tự chỉnh công thức đó dựa trên dữ liệu.", ex: "Đưa vào 1040 giá trị dòng điện, mô hình trả lời “có kháng sinh” hoặc “sữa sạch”." },
+  supervised: { name: "Học có / không giám sát", what: "Có giám sát: học từ dữ liệu đã có đáp án. Không giám sát: dữ liệu không có đáp án, máy tự tìm nhóm hoặc cấu trúc.", ex: "Có giám sát như làm bài tập có lời giải; không giám sát như tự xếp một chồng ảnh thành các nhóm giống nhau." },
+  phan_loai_hoi_quy: { name: "Phân loại & Hồi quy", what: "Phân loại (classification) chọn một tên trong danh sách cho sẵn. Hồi quy (regression) đoán một con số.", ex: "“Email này có phải spam không?” là phân loại. “Căn nhà này giá bao nhiêu?” là hồi quy." },
+  linear_reg: { name: "Linear Regression", what: "Mô hình đoán một con số bằng cách nhân mỗi đặc trưng với một trọng số rồi cộng lại. Với một đặc trưng, nó là đường thẳng khớp nhất qua các điểm.", ex: "Giá nhà ≈ diện tích × 30 triệu + 200 triệu." },
+  logistic_reg: { name: "Logistic Regression", what: "Tên có chữ “regression” nhưng dùng để phân loại. Nó cộng các đặc trưng theo trọng số rồi đổi tổng đó thành xác suất từ 0 đến 1.", ex: "Mô hình tính ra 0.92, tức 92% khả năng có kháng sinh. Vì lớn hơn 0.5 nên kết luận là “có”." },
+  knn: { name: "KNN (K láng giềng gần nhất)", what: "Muốn đoán một mẫu mới, tìm K mẫu cũ giống nó nhất rồi lấy ý kiến số đông. “Giống” được đo bằng khoảng cách giữa các con số.", ex: "K = 5: trong 5 đường cong gần nhất có 4 là “penicillin”, nên đoán mẫu mới là penicillin." },
+  pca: { name: "PCA", what: "Cách tóm tắt nhiều cột số thành ít cột mới mà vẫn giữ phần lớn sự khác biệt giữa các mẫu. Mỗi cột mới, gọi là thành phần chính, trộn từ các cột cũ.", ex: "Như chụp bóng một vật 3D lên tường: chọn đúng góc chiếu thì ảnh 2D vẫn cho biết đó là vật gì. PCA tìm góc chiếu tốt đó." },
+  giam_chieu: { name: "Số chiều & Giảm chiều", what: "Số chiều là số đặc trưng của mỗi mẫu. Khi có quá nhiều chiều mà ít mẫu, các mẫu nằm thưa thớt và khó biết mẫu nào thật sự gần nhau; đó là “lời nguyền số chiều”. Giảm chiều là biến nhiều đặc trưng thành ít hơn nhưng cố giữ thông tin quan trọng.", ex: "Từ 1040 cột xuống còn vài chục cột." },
+  tuong_quan: { name: "Tương quan & Đa cộng tuyến", what: "Hai đại lượng tương quan cao khi chúng thay đổi cùng nhau: biết cái này là gần như đoán được cái kia. Khi nhiều đặc trưng trùng thông tin với nhau như vậy, ta gọi là đa cộng tuyến.", ex: "Nhiệt độ lúc 9:00 và 9:01 gần như bằng nhau, nên ghi cả hai không thêm nhiều thông tin." },
+  baseline: { name: "Mô hình nền (baseline)", what: "Mô hình đơn giản chạy trước để làm mốc so sánh. Mô hình phức tạp phải tốt hơn mốc này mới đáng dùng.", ex: "Nếu KNN đạt 90% mà CatBoost cũng 90% thì chưa có lý do chọn CatBoost." },
+  mse: { name: "Hàm mất mát & MSE", what: "Hàm mất mát là con số đo mức sai của mô hình, càng nhỏ càng tốt. MSE lấy từng sai số, bình phương lên rồi tính trung bình.", ex: "Sai 1 đơn vị thì tính 1, sai 10 đơn vị thì tính 100." },
+  ngoai_lai: { name: "Điểm nhiễu / ngoại lai", what: "Giá trị khác hẳn phần còn lại, thường do đo lỗi hoặc trường hợp rất hiếm.", ex: "Cả lớp cao 1.5–1.8 m nhưng có một dòng ghi 17 m vì gõ sai." },
+  phi_tuyen: { name: "Tuyến tính & Phi tuyến", what: "Tuyến tính: đầu vào tăng đều thì đầu ra thay đổi đều, vẽ ra đường thẳng. Phi tuyến: quan hệ cong hoặc đổi chiều.", ex: "Tưới nước cho cây: ít thì cây lớn nhanh hơn, nhưng quá nhiều thì cây úng. Đó là phi tuyến." },
+  huan_luyen: { name: "Huấn luyện (train / fit)", what: "Quá trình cho mô hình xem dữ liệu để nó tự chỉnh các con số bên trong sao cho dự đoán bớt sai.", ex: "Trong scikit-learn, bước này là lệnh model.fit(X_train, y_train)." },
+  trong_so: { name: "Trọng số (weight)", what: "Con số cho biết một đặc trưng ảnh hưởng mạnh hay yếu tới dự đoán.", ex: "Trọng số gần 0 nghĩa là đặc trưng đó hầu như không ảnh hưởng tới kết quả." },
+  cau_hinh: { name: "depth, learning_rate, λ", what: "Ba thiết lập hay gặp: depth là độ sâu của cây, learning_rate là mỗi bước học chỉnh nhiều hay ít, λ (lambda) là mức phạt khi mô hình quá phức tạp.", ex: "CatBoostClassifier(depth=4, learning_rate=0.05, l2_leaf_reg=3)." },
+  train_val_test: { name: "Tập Train / Validation / Test", what: "Dữ liệu chia làm ba phần: Train để học, Validation để so sánh các lựa chọn, Test để chấm điểm cuối cùng.", ex: "Giống sách bài tập, đề thi thử và đề thi thật." },
+  leakage: { name: "Data Leakage (rò rỉ dữ liệu)", what: "Mô hình vô tình được biết thông tin mà khi dùng thật nó không thể có. Điểm số vì thế đẹp hơn năng lực thật.", ex: "Học sinh được xem trước vài câu trong đề thi: điểm cao nhưng không phản ánh đúng sức học." },
+  standardization: { name: "Chuẩn hóa (Standardization)", what: "Đưa các cột số về cùng thang đo: lấy giá trị trừ trung bình rồi chia cho độ lệch chuẩn (mức dao động quanh trung bình).", ex: "Nếu không chuẩn hóa, cột lương (hàng triệu) sẽ lấn át cột tuổi (hàng chục)." },
+  fit_transform: { name: "fit & transform", what: "fit là tính các con số cần dùng từ dữ liệu, ví dụ trung bình. transform là áp dụng các con số đó để biến đổi dữ liệu.", ex: "fit: tính ra trung bình = 50. transform: lấy mọi giá trị trừ đi 50." },
+  chu_ky: { name: "Chu kỳ quét (cycle)", what: "Một lần quét điện thế đi rồi về. Cùng một mẫu sữa thường được quét nhiều lần liên tiếp.", ex: "Giống chụp một người 3 tấm liền nhau: 3 ảnh nhưng vẫn là một người." },
+  chia_ngau_nhien: { name: "train_test_split", what: "Hàm của scikit-learn chia dữ liệu thành phần Train và Test. Mặc định nó xáo trộn rồi chia theo từng dòng, không biết dòng nào thuộc cùng một mẫu.", ex: "test_size=0.2 nghĩa là 80% dòng vào Train và 20% vào Test." },
+  cross_val: { name: "K-Fold Cross-Validation", what: "Chia dữ liệu thành K phần (fold). Lần lượt giữ một phần để kiểm tra, học trên các phần còn lại, rồi lấy điểm trung bình K lần.", ex: "5-Fold: học và kiểm tra 5 lần, mỗi phần được làm bài kiểm tra đúng một lần. Trong câu này “CV” là Cross-Validation, không phải đường cong CV." },
+  feature_sel: { name: "Chọn lọc đặc trưng", what: "Giữ lại những cột hữu ích nhất và bỏ các cột còn lại. Khác với PCA, các cột được giữ vẫn là cột gốc.", ex: "Trong 1040 điểm đo, chỉ giữ 50 điểm khác nhau rõ nhất giữa sữa sạch và sữa nhiễm." },
+  loss_curve: { name: "Learning Curve & Loss", what: "Loss là mức sai của mô hình. Đường cong học ở đây vẽ loss theo thời gian huấn luyện, thường gồm một đường cho Train và một đường cho Validation.", ex: "Trục ngang là số vòng học, trục dọc là loss; đường đi xuống nghĩa là đang bớt sai." },
+  overfitting: { name: "Overfitting (quá khớp)", what: "Mô hình học thuộc dữ liệu đã thấy, kể cả nhiễu, nên làm kém khi gặp dữ liệu mới.", ex: "Học sinh thuộc lòng đáp án bài mẫu nhưng đề đổi số là không làm được." },
+  vong_lap: { name: "Vòng lặp & số cây", what: "Mô hình boosting được xây từng vòng, mỗi vòng thêm một cây nhỏ. Càng nhiều vòng thì mô hình càng phức tạp.", ex: "iterations=1000 nghĩa là thêm tối đa 1000 cây." },
+  regularization: { name: "Regularization (điều chuẩn)", what: "Thêm một khoản “phạt” vào hàm mất mát để mô hình không trở nên quá phức tạp, nhờ đó bớt học thuộc.", ex: "Như quy định viết tóm tắt tối đa 200 chữ: buộc phải chọn ý chính thay vì chép lại tất cả." },
+  l1_l2: { name: "Ký hiệu L1 và L2", what: "Hai cách đo độ lớn của các trọng số để phạt. L1 cộng các giá trị tuyệt đối, L2 cộng các bình phương.", ex: "Với trọng số 3 và −4: L1 = 3 + 4 = 7, L2 bình phương = 9 + 16 = 25." },
+  cay: { name: "Cây quyết định", what: "Mô hình hỏi một chuỗi câu hỏi có/không, đi theo nhánh tới khi gặp “lá” chứa kết quả dự đoán. Độ sâu (depth) là số câu hỏi liên tiếp.", ex: "Dòng tại 0.5 V lớn hơn 2 µA? Có → dòng tại 1.1 V nhỏ hơn 1 µA? Không → đoán “milk”." },
+  catboost: { name: "Boosting & CatBoost", what: "Boosting ghép nhiều cây nhỏ nối tiếp, cây sau tập trung sửa lỗi của các cây trước. CatBoost là một thư viện làm việc này.", ex: "Như nhiều người lần lượt sửa cùng một bài viết, mỗi người sửa phần còn sai." },
+  mat_can_bang: { name: "Mất cân bằng lớp", what: "Một nhóm có rất nhiều mẫu còn nhóm khác có rất ít.", ex: "Trong 100 người có 1 người bệnh. Đoán “ai cũng khỏe” đúng 99% nhưng bỏ sót đúng người cần tìm." },
+  accuracy: { name: "Accuracy", what: "Tỷ lệ dự đoán đúng trên tổng số mẫu, gộp chung mọi lớp.", ex: "Đúng 178 trong 181 mẫu thì accuracy là 98.34%." },
+  recall: { name: "Recall", what: "Trong những mẫu thật sự thuộc một lớp, mô hình tìm ra được bao nhiêu phần trăm.", ex: "Có 11 mẫu sữa sạch, nhận đúng 8 mẫu: recall của lớp sữa sạch = 8/11 ≈ 72.73%." },
+  precision: { name: "Precision", what: "Trong những mẫu mô hình báo là thuộc một lớp, bao nhiêu phần trăm là đúng.", ex: "Báo động 10 lần, 9 lần đúng: precision = 90%." },
+  fp_fn: { name: "Dương tính giả (FP) & Âm tính giả (FN)", what: "FP: không có mà báo có. FN: có mà báo không.", ex: "Chuông báo cháy kêu khi không cháy là FP. Đang cháy mà chuông im là FN." },
+  f1: { name: "F1-score", what: "Một điểm gộp precision và recall. F1 chỉ cao khi cả hai cùng cao.", ex: "Precision 100% nhưng recall 10% thì F1 chỉ khoảng 18%." },
+  support: { name: "Support", what: "Số mẫu thật của mỗi lớp trong tập đang chấm điểm.", ex: "support = 8 nghĩa là chỉ có 8 mẫu của lớp đó, nên sai một mẫu là điểm đổi nhiều." },
+  trung_binh: { name: "Trung bình thường & có trọng số", what: "Trung bình thường coi mọi giá trị ngang nhau. Trung bình có trọng số để một số giá trị tính nhiều hơn.", ex: "Điểm 10 hệ số 1 và điểm 4 hệ số 3: trung bình thường là 7, có trọng số là 5.5." },
+  thang_log: { name: "Thang log & bậc độ lớn", what: "Mỗi bậc độ lớn là gấp 10 lần. Thang log biến phép “gấp 10” thành “cộng 1”, nên các số rất nhỏ và rất lớn nhìn được cùng lúc.", ex: "10⁻¹⁰, 10⁻⁸ và 10⁻⁶ khi lấy −log10 thành 10, 8 và 6." },
+  nong_do: { name: "Nồng độ mol (M)", what: "Lượng chất tan trong một lít dung dịch, tính bằng mol/L và viết tắt là M.", ex: "10⁻⁶ M đặc gấp 10 000 lần 10⁻¹⁰ M." },
+  dien_the_dong: { name: "Điện thế (E) & Dòng điện (I)", what: "Điện thế, đơn vị vôn, giống lực đẩy. Dòng điện, đơn vị ampe, là lượng điện tích chảy qua mỗi giây.", ex: "Với ống nước: điện thế như áp lực nước, dòng điện như lưu lượng chảy." },
+  dien_cuc: { name: "Điện cực", what: "Miếng vật liệu dẫn điện nhúng vào dung dịch, nơi các phản ứng trao đổi electron xảy ra.", ex: "Mỗi vật liệu phản ứng khác nhau với cùng một chất, như mỗi người nếm cùng một món lại chú ý một vị." },
+  duong_cv: { name: "Đường cong CV", what: "CV là Cyclic Voltammetry (von–ampe vòng): thay đổi điện thế đi rồi về, đồng thời ghi tín hiệu của mẫu. Kết quả là một đường cong khép gần kín.", ex: "Mỗi chất có hình dạng đường cong riêng, tương tự dấu vân tay." },
+  oxy_khu: { name: "Oxy hóa – khử & Đỉnh", what: "Oxy hóa là mất electron, khử là nhận electron. Khi phản ứng diễn ra mạnh, đường cong CV nhô lên hoặc lõm xuống thành đỉnh.", ex: "Vị trí đỉnh gợi ý đó là chất gì, còn độ cao đỉnh gợi ý có nhiều hay ít." },
+  dft_docking: { name: "DFT & Docking", what: "Hai cách mô phỏng trên máy tính. DFT tính tính chất electron của phân tử; docking thử xem phân tử này gắn vào phân tử kia ở đâu và chặt đến mức nào.", ex: "Docking giống thử chìa vào ổ khóa trên máy tính trước khi làm thí nghiệm thật." },
+  sua_nen: { name: "Nền mẫu (matrix)", what: "Tất cả những gì có sẵn trong mẫu ngoài chất cần tìm. Chúng có thể làm tín hiệu bị lẫn.", ex: "Tìm kháng sinh trong sữa khó hơn trong nước cất, như nghe một người nói giữa quán đông." }
+};
+
+// Thuật ngữ cần biết trước khi làm từng câu: { id câu hỏi: [khóa trong GLOSSARY_DATA] }
+const QUIZ_TERMS = {
+  1: ["dac_trung", "nhan", "supervised", "phan_loai_hoi_quy", "nong_do"],
+  2: ["linear_reg", "mse", "ngoai_lai", "phi_tuyen"],
+  3: ["mo_hinh", "huan_luyen", "trong_so", "cau_hinh", "train_val_test"],
+  4: ["dac_trung", "giam_chieu", "pca", "knn", "logistic_reg", "tuong_quan", "baseline"],
+  5: ["standardization", "leakage", "train_val_test", "fit_transform"],
+  6: ["duong_cv", "chu_ky", "chia_ngau_nhien", "leakage"],
+  7: ["feature_sel", "pca", "cross_val", "leakage"],
+  8: ["train_val_test", "cau_hinh", "overfitting"],
+  9: ["loss_curve", "train_val_test", "overfitting"],
+  10: ["catboost", "vong_lap", "train_val_test", "overfitting"],
+  11: ["regularization", "l1_l2", "trong_so", "mse"],
+  12: ["cay", "catboost", "cau_hinh", "regularization"],
+  13: ["accuracy", "recall", "mat_can_bang", "f1"],
+  14: ["fp_fn", "recall", "precision"],
+  15: ["f1", "precision", "recall", "support", "trung_binh"],
+  16: ["phan_loai_hoi_quy", "mse", "thang_log", "nong_do"],
+  17: ["duong_cv", "dien_the_dong", "dien_cuc", "dac_trung"],
+  18: ["dien_cuc", "duong_cv", "oxy_khu"],
+  19: ["oxy_khu", "sua_nen", "dft_docking"],
+  20: ["cay", "catboost", "phi_tuyen", "dac_trung"]
+};
+
 const RUBRIC_DATA = [
   {
     id: "data_processing",
@@ -1946,6 +2073,30 @@ const DEFAULT_ERROR_LOGS = [
     return QUIZ_DATA.filter((q) => q.topic === state.quiz.topicFilter);
   }
 
+  // Thuật ngữ đang mở ở câu hiện tại: chỉ giữ trong phiên, không ghi vào state/localStorage
+  let openTerm = null;
+
+  function renderTerms(q) {
+    const keys = QUIZ_TERMS[q.id] || [];
+    if (!keys.length) return "";
+    const active = keys.includes(openTerm) ? GLOSSARY_DATA[openTerm] : null;
+    return `
+      <div class="q-terms">
+        <div class="q-terms-label">Từ nào chưa rõ? Bấm để xem</div>
+        <div class="filter-pills">
+          ${keys.map((key) => `<button type="button" class="term-btn" data-term="${key}" aria-expanded="${key === openTerm}">${escapeHtml(GLOSSARY_DATA[key].name)}</button>`).join("")}
+        </div>
+        ${active ? `
+          <div class="term-panel" role="status">
+            <p class="term-name">${escapeHtml(active.name)}</p>
+            <p>${escapeHtml(active.what)}</p>
+            <p><strong>Ví dụ:</strong> ${escapeHtml(active.ex)}</p>
+          </div>
+        ` : ""}
+      </div>
+    `;
+  }
+
   function renderQuiz() {
     const topics = ["Tất cả", ...Array.from(new Set(QUIZ_DATA.map((q) => q.topic)))];
     const filtersEl = document.getElementById("quizTopicFilters");
@@ -2034,6 +2185,8 @@ const DEFAULT_ERROR_LOGS = [
 
         <div class="q-title-vi">${escapeHtml(q.question_vi)}</div>
         <div class="q-title-en">${escapeHtml(q.question_en)}</div>
+
+        ${renderTerms(q)}
 
         <div class="options-list">${optionsHtml}</div>
         ${explanationHtml}
@@ -2379,6 +2532,23 @@ const DEFAULT_ERROR_LOGS = [
       window.scrollTo(0, 0);
     });
 
+    // Menu cài đặt: đóng khi bấm ra ngoài, nhấn Esc hoặc chọn Xuất/Nhập
+    const settingsBtn = document.getElementById("btnSettings");
+    const settingsMenu = document.getElementById("settingsMenu");
+    const toggleSettings = (open) => {
+      settingsMenu.hidden = !open;
+      settingsBtn.setAttribute("aria-expanded", String(open));
+    };
+    settingsBtn.addEventListener("click", () => toggleSettings(settingsMenu.hidden));
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest("#settings") || e.target.closest("#btnExport, #btnImport")) toggleSettings(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || settingsMenu.hidden) return;
+      toggleSettings(false);
+      settingsBtn.focus();
+    });
+
     // Theme
     document.getElementById("btnTheme").addEventListener("click", () => {
       state.theme = state.theme === "dark" ? "light" : "dark";
@@ -2430,6 +2600,7 @@ const DEFAULT_ERROR_LOGS = [
       const btn = e.target.closest("button[data-quiz-topic]");
       if (!btn) return;
       state.quiz.topicFilter = btn.dataset.quizTopic;
+      openTerm = null;
       state.quiz.currentIndex = 0;
       saveState(true);
       renderQuiz();
@@ -2439,11 +2610,20 @@ const DEFAULT_ERROR_LOGS = [
       const btn = e.target.closest("button[data-q-idx]");
       if (!btn) return;
       state.quiz.currentIndex = Number(btn.dataset.qIdx);
+      openTerm = null;
       saveState(true);
       renderQuiz();
     });
 
     document.getElementById("quizStage").addEventListener("click", (e) => {
+      const termBtn = e.target.closest("button[data-term]");
+      if (termBtn) {
+        const key = termBtn.dataset.term;
+        openTerm = openTerm === key ? null : key;
+        renderQuiz();
+        document.querySelector(`[data-term="${key}"]`).focus({ preventScroll: true });
+        return;
+      }
       const optBtn = e.target.closest("button[data-opt-idx]");
       if (optBtn) {
         const qId = Number(optBtn.dataset.qId);
@@ -2457,12 +2637,14 @@ const DEFAULT_ERROR_LOGS = [
       }
       if (e.target.closest("#btnPrevQ")) {
         state.quiz.currentIndex = Math.max(0, state.quiz.currentIndex - 1);
+        openTerm = null;
         saveState(true);
         renderQuiz();
         showQuestionTop();
       } else if (e.target.closest("#btnNextQ")) {
         const maxIdx = getFilteredQuestions().length - 1;
         state.quiz.currentIndex = Math.min(maxIdx, state.quiz.currentIndex + 1);
+        openTerm = null;
         saveState(true);
         renderQuiz();
         showQuestionTop();

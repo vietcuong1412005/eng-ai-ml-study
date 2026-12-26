@@ -2073,6 +2073,16 @@ const DEFAULT_ERROR_LOGS = [
     return QUIZ_DATA.filter((q) => q.topic === state.quiz.topicFilter);
   }
 
+  // Vị trí hiển thị của đáp án đúng theo từng câu (0 = A … 3 = D), chia đều 5 câu mỗi chữ.
+  // Chỉ đổi thứ tự trên màn hình: state vẫn lưu chỉ số gốc trong QUIZ_DATA nên tiến độ cũ không bị lệch.
+  const ANSWER_SLOTS = [1, 3, 0, 2, 2, 0, 1, 3, 3, 1, 2, 0, 0, 2, 3, 1, 1, 0, 3, 2];
+
+  function getOptionOrder(q) {
+    const order = q.options.map((_, i) => i).filter((i) => i !== q.answer);
+    order.splice(ANSWER_SLOTS[(q.id - 1) % ANSWER_SLOTS.length], 0, q.answer);
+    return order;
+  }
+
   // Thuật ngữ đang mở ở câu hiện tại: chỉ giữ trong phiên, không ghi vào state/localStorage
   let openTerm = null;
 
@@ -2141,7 +2151,9 @@ const DEFAULT_ERROR_LOGS = [
     const isAnswered = userAns !== undefined && userAns !== null;
     const letters = ["A", "B", "C", "D"];
 
-    const optionsHtml = q.options.map((opt, optIdx) => {
+    const optionOrder = getOptionOrder(q);
+    const optionsHtml = optionOrder.map((optIdx, slot) => {
+      const opt = q.options[optIdx];
       let cls = "option-btn";
       if (isAnswered) {
         if (optIdx === q.answer) cls += " is-correct";
@@ -2149,7 +2161,7 @@ const DEFAULT_ERROR_LOGS = [
       }
       return `
         <button type="button" class="${cls}" data-q-id="${q.id}" data-opt-idx="${optIdx}" ${isAnswered ? "disabled" : ""}>
-          <span class="option-letter">${letters[optIdx]}</span>
+          <span class="option-letter">${letters[slot]}</span>
           <div>
             <div class="option-text-vi">${escapeHtml(opt.vi)}</div>
             <div class="option-text-en">${escapeHtml(opt.en)}</div>
@@ -2161,7 +2173,7 @@ const DEFAULT_ERROR_LOGS = [
     const explanationHtml = isAnswered ? `
       <div class="explanation-box ${userAns === q.answer ? "correct" : "wrong"}">
         <div class="explanation-head">
-          ${userAns === q.answer ? "Chính xác! (Correct)" : `Chưa chính xác — Đáp án đúng là ${letters[q.answer]} (Incorrect)`}
+          ${userAns === q.answer ? "Chính xác! (Correct)" : `Chưa chính xác — Đáp án đúng là ${letters[optionOrder.indexOf(q.answer)]} (Incorrect)`}
         </div>
         <div class="explanation-vi">${escapeHtml(q.explanation_vi)}</div>
         <div class="explanation-en">${escapeHtml(q.explanation_en)}</div>

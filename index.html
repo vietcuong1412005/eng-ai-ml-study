@@ -449,7 +449,19 @@ h1, h2, h3 { line-height: 1.3; text-wrap: balance; }
 }
 
 .milestone-header h3 { font-size: 1.1rem; font-weight: 700; }
-.milestone-sub { max-width: 68ch; margin-top: 4px; font-size: 0.9rem; color: var(--text-secondary); }
+.milestone-sub { max-width: 68ch; margin-top: 6px; font-size: 1rem; color: var(--text-secondary); }
+.link-btn {
+  margin: 4px 0 0 -8px;
+  min-height: 36px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--accent-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.link-btn:hover { background: var(--accent-primary-soft); }
 .milestone-progress-label { font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 6px; font-variant-numeric: tabular-nums; }
 
 .checklist { list-style: none; padding: 6px; }
@@ -457,28 +469,42 @@ h1, h2, h3 { line-height: 1.3; text-wrap: balance; }
 
 .check-item {
   display: grid;
-  grid-template-columns: 22px 1fr;
-  gap: 0 12px;
-  padding: 14px 10px;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
   transition: background 0.12s ease;
 }
 .check-item:hover { background: var(--bg-subtle); }
 
-.check-item input[type="checkbox"] {
+.check-label { display: flex; gap: 12px; padding: 13px 0 13px 10px; cursor: pointer; }
+
+.check-label input {
   width: 20px;
   height: 20px;
   margin-top: 2px;
+  flex-shrink: 0;
   accent-color: var(--accent-primary);
   cursor: pointer;
 }
 
-.check-body { min-width: 0; }
-.check-title { font-size: 1rem; font-weight: 600; line-height: 1.5; }
-.check-detail { max-width: 72ch; margin-top: 3px; font-size: 0.92rem; color: var(--text-secondary); }
+.check-title { min-width: 0; font-size: 1rem; font-weight: 600; line-height: 1.5; }
 .check-item.completed .check-title { color: var(--text-muted); text-decoration: line-through; text-decoration-color: var(--border-strong); }
-.check-item .tag { grid-column: 2; justify-self: start; align-self: start; margin-top: 8px; }
+.check-item > .tag { display: none; }
+
+/* Giải thích ẩn mặc định, mở bằng mũi tên */
+.check-toggle {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+}
+.check-toggle:hover { background: var(--bg-hover); color: var(--text-primary); }
+.check-toggle .icon { transition: transform 0.18s ease; }
+.check-toggle[aria-expanded="true"] .icon { transform: rotate(180deg); }
+.check-detail { grid-column: 1 / -1; max-width: 72ch; padding: 0 14px 16px 42px; font-size: 1rem; line-height: 1.65; color: var(--text-secondary); }
 
 /* Nhãn phân loại */
 .tag {
@@ -799,8 +825,8 @@ h1, h2, h3 { line-height: 1.3; text-wrap: balance; }
   .milestone-stepper { grid-template-columns: repeat(4, 1fr); }
   .milestone-header { grid-template-columns: 1fr 180px; gap: 28px; padding: 20px 24px 18px; }
   .checklist { padding: 8px 14px; }
-  .check-item { grid-template-columns: 22px 1fr auto; }
-  .check-item .tag { grid-column: 3; margin: 2px 0 0 12px; }
+  .check-item { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .check-item > .tag { display: inline-block; margin: 0 8px 0 16px; }
   .quiz-nav-grid { grid-template-columns: repeat(auto-fill, minmax(36px, 1fr)); gap: 7px; }
   .summary-topic-row { grid-template-columns: 230px 1fr 90px; }
   .summary-bar-wrap { grid-column: 2; grid-row: 1; }
@@ -942,7 +968,6 @@ h1, h2, h3 { line-height: 1.3; text-wrap: balance; }
     <div class="section-head">
       <div>
         <h2>Tiến độ tái lập bài báo kháng sinh trong sữa</h2>
-        <p>Hoàn thành từng mục nhỏ qua 4 mốc: Khám phá CV → Mô hình nền → Đối chứng CatBoost → Biểu đồ &amp; Báo cáo.</p>
       </div>
     </div>
 
@@ -975,7 +1000,6 @@ h1, h2, h3 { line-height: 1.3; text-wrap: balance; }
       <div class="section-head">
         <div>
           <h2>Trắc nghiệm song ngữ Anh–Việt (20 câu)</h2>
-          <p>Bám sát sách <em>Machine Learning cơ bản</em> (Vũ Hữu Tiệp) và bài báo cảm biến điện hóa CV phát hiện kháng sinh trong sữa.</p>
         </div>
         <div class="btn-row">
           <button class="btn btn-sm" id="btnShowSummary" type="button">Xem tổng kết điểm</button>
@@ -1002,7 +1026,6 @@ h1, h2, h3 { line-height: 1.3; text-wrap: balance; }
         <div class="section-head">
           <div>
             <h2>Thang tự đánh giá năng lực (1–5)</h2>
-            <p>Kéo thanh trượt để chấm điểm hiện tại cho 4 kỹ năng cốt lõi và ghi chú minh chứng thực tế.</p>
           </div>
         </div>
         <div id="rubricSlidersContainer"></div>
@@ -1012,7 +1035,6 @@ h1, h2, h3 { line-height: 1.3; text-wrap: balance; }
         <div class="section-head">
           <div>
             <h2>Biểu đồ mạng nhện (SVG Radar Chart)</h2>
-            <p>Trực quan hóa cân bằng năng lực so với mục tiêu hoàn thành nghiên cứu (mức 4/5).</p>
           </div>
           <span class="tag tag-teal" id="rubricLevelBadge">Mức trung bình</span>
         </div>
@@ -1035,7 +1057,6 @@ h1, h2, h3 { line-height: 1.3; text-wrap: balance; }
       <div class="section-head">
         <div>
           <h2>Ghi nhận lỗi sai mới (Error Log)</h2>
-          <p>Ghi lại lỗi code, lỗi thống kê hoặc lỗi xử lý dữ liệu để xây dựng kỷ luật nghiên cứu khoa học.</p>
         </div>
       </div>
 
@@ -1849,6 +1870,10 @@ const DEFAULT_ERROR_LOGS = [
   }
 
   // --- TAB 1: ROADMAP RENDER ---
+  // Các mục đang mở giải thích: chỉ giữ trong phiên, không ghi vào state/localStorage
+  const openDetails = new Set();
+  const isMilestoneOpen = (m) => m.items.every((it) => openDetails.has(it.id));
+
   function renderRoadmap() {
     const rm = getRoadmapStats();
     document.getElementById("overallProgressPct").textContent = `${rm.pct}%`;
@@ -1878,15 +1903,16 @@ const DEFAULT_ERROR_LOGS = [
       const itemsHtml = m.items.map((it) => {
         const checked = Boolean(state.checklist[it.id]);
         return `
-          <li>
-            <label class="check-item ${checked ? "completed" : ""}">
+          <li class="check-item ${checked ? "completed" : ""}">
+            <label class="check-label">
               <input type="checkbox" data-check-id="${escapeHtml(it.id)}" ${checked ? "checked" : ""} />
-              <div class="check-body">
-                <div class="check-title">${escapeHtml(it.title)}</div>
-                <div class="check-detail">${escapeHtml(it.detail)}</div>
-              </div>
-              <span class="tag tag-plain">${escapeHtml(it.tag)}</span>
+              <span class="check-title">${escapeHtml(it.title)}</span>
             </label>
+            <span class="tag tag-plain">${escapeHtml(it.tag)}</span>
+            <button type="button" class="check-toggle" data-toggle-item="${escapeHtml(it.id)}" aria-expanded="${openDetails.has(it.id)}" aria-controls="detail-${escapeHtml(it.id)}" aria-label="Giải thích: ${escapeHtml(it.title)}" title="Xem giải thích">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" /></svg>
+            </button>
+            <p class="check-detail" id="detail-${escapeHtml(it.id)}" ${openDetails.has(it.id) ? "" : "hidden"}>${escapeHtml(it.detail)}</p>
           </li>
         `;
       }).join("");
@@ -1896,7 +1922,8 @@ const DEFAULT_ERROR_LOGS = [
           <div class="milestone-header">
             <div>
               <h3>${escapeHtml(m.title)}</h3>
-              <div class="milestone-sub">${escapeHtml(m.subtitle)}</div>
+              <div class="milestone-sub" ${isMilestoneOpen(m) ? "" : "hidden"}>${escapeHtml(m.subtitle)}</div>
+              <button type="button" class="link-btn" data-toggle-milestone="${escapeHtml(m.id)}" aria-expanded="${isMilestoneOpen(m)}">${isMilestoneOpen(m) ? "Ẩn giải thích" : "Hiện giải thích"}</button>
             </div>
             <div class="milestone-progress-box">
               <div class="milestone-progress-label">${mDone}/${mTotal} hoàn thành (${mPct}%)</div>
@@ -2376,6 +2403,19 @@ const DEFAULT_ERROR_LOGS = [
       renderRoadmap();
       // Danh sách vừa vẽ lại: trả focus về đúng ô để dùng tiếp bằng bàn phím
       document.querySelector(`input[data-check-id="${cb.dataset.checkId}"]`).focus({ preventScroll: true });
+    });
+
+    document.getElementById("milestonesContainer").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-toggle-item], button[data-toggle-milestone]");
+      if (!btn) return;
+      const { toggleItem, toggleMilestone } = btn.dataset;
+      const milestone = ROADMAP_DATA.find((m) => m.id === toggleMilestone);
+      const ids = milestone ? milestone.items.map((it) => it.id) : [toggleItem];
+      const open = btn.getAttribute("aria-expanded") !== "true";
+      ids.forEach((id) => (open ? openDetails.add(id) : openDetails.delete(id)));
+      renderRoadmap();
+      const selector = milestone ? `[data-toggle-milestone="${toggleMilestone}"]` : `[data-toggle-item="${toggleItem}"]`;
+      document.querySelector(selector).focus({ preventScroll: true });
     });
 
     document.getElementById("milestoneStepper").addEventListener("click", (e) => {
